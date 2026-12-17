@@ -142,31 +142,29 @@
 
     <!-- ==================== ヘッダー ==================== -->
     <header class="w-full border-b border-amber-500/20 bg-slate-950/80 backdrop-blur-md sticky top-0 z-30">
-        <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between">
-            <div class="flex items-center gap-2.5">
-                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-300 to-amber-600 flex items-center justify-center text-slate-950 font-black text-lg shadow-lg">
+        <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-9 h-9 shrink-0 rounded-xl bg-gradient-to-br from-amber-300 to-amber-600 flex items-center justify-center text-slate-950 font-black text-lg shadow-lg">
                     🍸
                 </div>
-                <div>
-                    <h1 class="font-serif-title text-lg sm:text-xl font-black tracking-wider bg-gradient-to-r from-amber-200 via-amber-400 to-amber-200 bg-clip-text text-transparent leading-none">
+                <div class="min-w-0">
+                    <h1 class="font-serif-title text-base sm:text-xl font-black tracking-wider bg-gradient-to-r from-amber-200 via-amber-400 to-amber-200 bg-clip-text text-transparent leading-none truncate">
                         BAR ROULETTE
                     </h1>
-                    <p class="text-[10px] sm:text-xs text-slate-400 tracking-widest mt-0.5">HIGH-STAKES DRINKING GAME</p>
+                    <p class="text-[10px] sm:text-xs text-slate-400 tracking-widest mt-0.5 truncate">HIGH-STAKES DRINKING GAME</p>
                 </div>
             </div>
 
-            <div class="flex items-center gap-2">
-                <div id="header-status" class="hidden items-center gap-2 bg-slate-900/95 border border-amber-500/35 px-3 py-1.5 rounded-xl text-xs sm:text-sm shadow-inner">
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <div id="header-status" class="hidden items-center bg-slate-900/95 border border-amber-500/35 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs sm:text-sm shadow-inner whitespace-nowrap">
                     <span class="text-amber-400 font-black" id="header-turn-text">TURN 1</span>
-                    <span class="text-amber-500/30">|</span>
-                    <span class="text-amber-100 font-semibold" id="header-phase-text">準備中</span>
                 </div>
 
-                <button type="button" onclick="openRulesModal()" class="px-3 py-1.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-amber-500/30 text-xs sm:text-sm font-bold text-amber-200 transition shadow">
+                <button type="button" onclick="openRulesModal()" class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-amber-500/30 text-xs sm:text-sm font-bold text-amber-200 transition shadow whitespace-nowrap">
                     📖 ルール
                 </button>
 
-                <button type="button" id="sound-toggle-btn" onclick="toggleSound()" class="p-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-amber-500/30 text-sm transition shadow" title="効果音 ON/OFF">
+                <button type="button" id="sound-toggle-btn" onclick="toggleSound()" class="p-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-amber-500/30 text-sm transition shadow shrink-0" title="効果音 ON/OFF">
                     🔊
                 </button>
             </div>
@@ -339,39 +337,63 @@
                 <!-- 最終順位 -->
             </div>
 
-            <button type="button" onclick="returnToSetup()" class="w-full py-4 rounded-2xl gold-btn text-lg">
-                🔄 ロビーに戻る
+            <button type="button" onclick="returnToSetup()" class="w-full py-3.5 rounded-2xl gold-btn text-base tracking-wider">
+                🔄 設定画面へ戻る（もう一度遊ぶ）
             </button>
         </section>
-
     </main>
 
-    <!-- ==================== モーダル群 ==================== -->
-
-    <!-- 手番交代プライバシーカーテンモーダル -->
+    <!-- 覗き見防止モーダル -->
     <div id="privacy-modal" class="hidden fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-xl flex items-center justify-center p-4">
-        <div class="max-w-md w-full glass-panel rounded-3xl p-6 sm:p-8 text-center">
-            <div class="text-5xl mb-4">🎩</div>
-            <div class="text-xs font-bold text-amber-400 tracking-widest mb-1">NEXT GUEST TURN</div>
-            <h3 id="privacy-player-name" class="text-2xl sm:text-3xl font-black text-white mb-2">Player 1 の番です</h3>
-            <p class="text-xs sm:text-sm text-slate-400 mb-6">手札や透視した度数が他の人に見えないよう、<br>準備ができたら下のボタンを押してください。</p>
-            <button type="button" onclick="closePrivacyModal()" class="w-full py-4 rounded-2xl gold-btn text-base sm:text-lg">
-                グラスの前に座る（操作開始）
+        <div class="max-w-md w-full glass-panel rounded-3xl p-6 sm:p-8 text-center border border-amber-400/50 animate-float-in">
+            <div class="text-5xl mb-3">🤫</div>
+            <div class="inline-block px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 text-xs font-bold tracking-widest mb-2">
+                TURN CHANGE
+            </div>
+            <h3 id="privacy-player-name" class="text-2xl sm:text-3xl font-black text-amber-300 mb-2">Player 1 の番です</h3>
+            <p class="text-xs sm:text-sm text-slate-300 mb-6 leading-relaxed">
+                他のプレイヤーに手札や透視結果が見えないよう画面を渡してください。準備ができたら下のボタンをタップします。
+            </p>
+            <button type="button" onclick="closePrivacyModal()" class="w-full py-4 rounded-2xl gold-btn text-base sm:text-lg tracking-wider">
+                ✅ 準備完了（手番を始める）
             </button>
         </div>
     </div>
 
-    <!-- 手札上限（6枚以上）破棄選択モーダル -->
+    <!-- 手札上限破棄選択モーダル -->
     <div id="discard-modal" class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-4">
         <div class="max-w-2xl w-full glass-panel rounded-3xl p-5 sm:p-6">
             <div class="text-center mb-4">
                 <span class="px-3 py-1 rounded-full bg-rose-500/20 border border-rose-400/40 text-rose-300 text-xs font-bold">手札上限オーバー</span>
                 <h3 class="text-xl sm:text-2xl font-black text-white mt-1"><span id="discard-player-name" class="text-amber-300">Player 1</span> の手札整理</h3>
-                <p class="text-xs sm:text-sm text-slate-300 mt-1">手札が5枚以下になるように捨てるカードを選択してください（残り破棄必要枚数: <span id="discard-remaining-count" class="font-black text-rose-400 text-base">1</span>枚）</p>
+                <p class="text-xs sm:text-sm text-slate-300 mt-1">手札が<span id="discard-limit-text" class="font-bold text-amber-300">5</span>枚以下になるように捨てるカードを選択してください（残り破棄必要枚数: <span id="discard-remaining-count" class="font-black text-rose-400 text-base">1</span>枚）</p>
             </div>
             <div id="discard-cards-list" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 max-h-[60vh] overflow-y-auto p-1">
                 <!-- 破棄候補カード -->
             </div>
+        </div>
+    </div>
+
+    <!-- レベルアップ通知モーダル -->
+    <div id="levelup-modal" class="hidden fixed inset-0 z-50 bg-slate-950/92 backdrop-blur-xl flex items-center justify-center p-3 sm:p-4">
+        <div class="max-w-xl w-full glass-panel rounded-3xl p-6 sm:p-8 border-2 border-amber-400/70 shadow-2xl animate-float-in">
+            <div class="text-center mb-5">
+                <div class="inline-block px-4 py-1 rounded-full bg-amber-500/20 border border-amber-400 text-amber-300 text-xs font-black tracking-widest mb-2">
+                    ✦ STAGE LEVEL UP ✦
+                </div>
+                <h3 id="levelup-title" class="font-serif-title text-2xl sm:text-4xl font-black bg-gradient-to-r from-amber-200 via-amber-400 to-amber-200 bg-clip-text text-transparent">
+                    LEVEL UP!
+                </h3>
+                <p id="levelup-subtitle" class="text-sm sm:text-base font-bold text-amber-100 mt-1">Level・Ⅰ → Level・Ⅱ</p>
+            </div>
+
+            <div id="levelup-changes-list" class="bg-slate-950/85 border border-amber-500/30 rounded-2xl p-4 sm:p-5 mb-6 space-y-2.5 text-xs sm:text-sm text-slate-200 leading-relaxed">
+                <!-- レベルアップ変更点を動的描画 -->
+            </div>
+
+            <button type="button" onclick="confirmLevelUpModal()" class="w-full py-4 rounded-2xl gold-btn text-base sm:text-lg tracking-wider">
+                OK（ターンを開始する） ▶
+            </button>
         </div>
     </div>
 
@@ -397,7 +419,7 @@
                 <div>
                     <h4 class="font-bold text-amber-200 mb-1">■ ターンの流れ</h4>
                     <ul class="list-disc pl-5 space-y-1">
-                        <li><strong>① ホスト確認：</strong> 順番を確認。3ターン目以降は全員にカード1枚配布（6枚以上なら5枚以下になるよう破棄）。</li>
+                        <li><strong>① ホスト確認：</strong> 順番を確認。3ターン目以降は全員にカード1枚配布（Level・Xは2枚配布）。上限枚数（5→8→12枚）超過時は破棄。</li>
                         <li><strong>② 特殊ルール：</strong> 4ターン目以降、50%の確率で特殊イベント発生（未発生時も再抽選可能）。ホストは3回まで再抽選可能(50→100→200コイン)。</li>
                         <li><strong>③ お酒確認：</strong> 「生存人数+1」本のボトルが出現。ホストは5回まで再抽選可能(0→50→100→200→250コイン)。確認後シャッフルされ「？」グラスになります。</li>
                         <li><strong>④ カード使用：</strong> 1タップで説明、2タップで使用。何枚でも並行使用可能。</li>
@@ -406,16 +428,21 @@
                     </ul>
                 </div>
                 <div>
-                    <h4 class="font-bold text-amber-200 mb-1">■ カード一覧（基本8種）</h4>
+                    <h4 class="font-bold text-amber-200 mb-1">■ レベル進行（10ターンごと）</h4>
+                    <p><strong>1〜9T：Level・Ⅰ</strong> ／ <strong>10〜19T：Level・Ⅱ</strong>（手札上限8枚・効果強化） ／ <strong>20〜29T：Level・Ⅲ</strong>（新度数15/30・新カード【伝書鳩の手紙】・新イベント【衝動】【共に酔い潰れる日まで】追加） ／ <strong>30T〜：Level・X</strong>（手札上限12枚・毎ターン2枚配布・度数50/度数X解禁）</p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-amber-200 mb-1">■ カード一覧</h4>
                     <ul class="space-y-1.5">
                         <li><span class="text-amber-300 font-bold">【ライター】</span>：グラス１つを選択し、その度数を確認できる。50%で追加でもう1つランダム確認。</li>
-                        <li><span class="text-amber-300 font-bold">【純金のコイン】</span>：コイントスでグラス1つの度数を10か-3に変化(50%/50%)。（選択済みグラスにも使用可）</li>
-                        <li><span class="text-amber-300 font-bold">【トゥーハンド】</span>：飲む際に選択するグラスを２つにする。50%の確率でこのターンの酔い度上昇値を4にする。既にこのターンに他プレイヤーがこのカードを使用している場合使用不可。このカードを使用すると強制的にグラス選択に移る。</li>
-                        <li><span class="text-amber-300 font-bold">【アイスピック】</span>：自分の酔い度を-10にし、自身の上限値をゲーム中-5。</li>
-                        <li><span class="text-amber-300 font-bold">【蛇の牙】</span>：グラス1つの度数を2倍（10ターン目以降は3倍）にする。30%で消費されない。（選択済みグラスにも使用可）</li>
+                        <li><span class="text-amber-300 font-bold">【純金のコイン / 神々の遊び】</span>：コイントスでグラス1つの度数を10/-3（Lv2: 15/-3、Lv3: 30/-5、LvX: 50/-8）に変化。（選択済みグラスにも使用可）</li>
+                        <li><span class="text-amber-300 font-bold">【トゥーハンド】</span>：飲むグラスを2つにする。50%で酔い度上昇4（Lv3以降: 25%で5、25%で10）。使用すると強制的にグラス選択へ。</li>
+                        <li><span class="text-amber-300 font-bold">【アイスピック / 本物のナイフ】</span>：自分の酔い度減少＆上限値減少（Lv1-2: -10/-5、Lv3: -20/-10、LvX: -30/-15）。</li>
+                        <li><span class="text-amber-300 font-bold">【蛇の牙 / 女神の祝福】</span>：グラス1つの度数を倍化（Lv1: 2倍、Lv2: 3倍、Lv3: 4倍、LvX: 5倍）。30%で消費されない。（選択済みグラスにも使用可）</li>
                         <li><span class="text-amber-300 font-bold">【ガベル】</span>：グラス1つを叩き割り、飲まずに強制的に次の人の番へ。</li>
-                        <li><span class="text-amber-300 font-bold">【トランプのjoker】</span>：手札を全てランダム変化。30%で追加で【ライター】獲得。</li>
+                        <li><span class="text-amber-300 font-bold">【トランプのjoker / 勝利への切り札】</span>：手札を全てランダム変化。追加でカード獲得（Lv1: 30%でライター、Lv2-3: 100%で1枚、LvX: 100%で2枚）。</li>
                         <li><span class="text-amber-300 font-bold">【純白の薔薇】</span>：このターンの酔い度上昇0。次のターン獲得カードが0枚になる。</li>
+                        <li><span class="text-amber-300 font-bold">🕊️【伝書鳩の手紙】(Lv3〜)</span>：このカード以外のランダムなカード2枚（LvX: 3枚）を会得する。</li>
                     </ul>
                 </div>
                 <div>
@@ -495,30 +522,40 @@
         // ==========================================
         // 2. ボトル＆グラス SVGアートワーク生成
         // ==========================================
-        function getLiquidColorByDegree(deg) {
-            if (deg < 0) return '#10b981';      // 回復：エメラルドグリーン
-            if (deg === 0) return '#94a3b8';    // ノンアル：クリアシルバー
-            if (deg <= 3) return '#38bdf8';     // 度数1〜3：水色（スカイブルー）
-            if (deg <= 6) return '#f59e0b';     // 度数5〜6：アンバーゴールド
-            if (deg < 10) return '#f97316';     // 度数8：ディープオレンジ
-            return '#f43f5e';                   // 度数10以上：クリムゾンレッド
+        function getLiquidColorByDegree(deg, isDegreeX = false) {
+            if (isDegreeX) return '#7dd3fc';      // 度数X：薄く輝く水色
+            if (deg < 0) return '#10b981';        // 回復：エメラルドグリーン
+            if (deg === 0) return '#94a3b8';      // ノンアル：クリアシルバー
+            if (deg <= 3) return '#38bdf8';       // 度数1〜3：水色
+            if (deg <= 6) return '#f59e0b';       // 度数5〜6：アンバーゴールド
+            if (deg < 10) return '#f97316';       // 度数8：ディープオレンジ
+            if (deg === 10) return '#f43f5e';     // 度数10：クリムゾンレッド
+            if (deg === 15) return '#a855f7';     // 度数15：紫色
+            if (deg === 20) return '#f472b6';     // 度数20：薄ピンク
+            if (deg === 30) return '#fde047';     // 度数30：薄黄色
+            if (deg >= 50) return '#fda4af';      // 度数50：薄紅色
+            return '#f43f5e';
         }
 
-        function getBottleSvg(deg) {
-            const liquidColor = getLiquidColorByDegree(deg);
-            const sign = deg > 0 ? `+${deg}` : `${deg}`;
+        function getBottleSvg(drinkObjOrDeg) {
+            const isObj = typeof drinkObjOrDeg === 'object' && drinkObjOrDeg !== null;
+            const deg = isObj ? drinkObjOrDeg.currentDegree : drinkObjOrDeg;
+            const isDegreeX = isObj ? Boolean(drinkObjOrDeg.isDegreeX) : false;
+            const liquidColor = getLiquidColorByDegree(deg, isDegreeX);
+            const labelText = isDegreeX ? 'X' : (deg > 0 ? `+${deg}°` : `${deg}°`);
+            const glowStyle = isDegreeX ? 'filter: drop-shadow(0 0 8px rgba(125, 211, 252, 0.85));' : '';
 
             return `
-                <svg class="w-12 h-20 sm:w-14 sm:h-24 drop-shadow-md" viewBox="0 0 64 108" fill="none">
+                <svg class="w-12 h-20 sm:w-14 sm:h-24 drop-shadow-md" style="${glowStyle}" viewBox="0 0 64 108" fill="none">
                     <rect x="25" y="4" width="14" height="7" rx="2" fill="#d4af37"/>
                     <rect x="24" y="11" width="16" height="4" rx="1" fill="#475569"/>
                     <path d="M26 15h12v18c0 5 10 9 10 18v45c0 4.4-3.6 8-8 8H24c-4.4 0-8-3.6-8-8V51c0-9 10-13 10-18V15z"
                         fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.45)" stroke-width="2"/>
                     <path d="M18 53c0-5 7-8 9-14h10c2 6 9 9 9 14v42c0 3.3-2.7 6-6 6H24c-3.3 0-6-2.7-6-6V53z"
-                        fill="${liquidColor}" fill-opacity="0.82"/>
+                        fill="${liquidColor}" fill-opacity="0.85"/>
                     <path d="M21 52v42" stroke="rgba(255,255,255,0.45)" stroke-width="2" stroke-linecap="round"/>
                     <rect x="20" y="62" width="24" height="22" rx="3" fill="#0f172a" fill-opacity="0.9" stroke="rgba(212,175,55,0.75)" stroke-width="1.2"/>
-                    <text x="32" y="76" text-anchor="middle" fill="${liquidColor}" font-size="9" font-weight="900">${sign}°</text>
+                    <text x="32" y="76" text-anchor="middle" fill="${liquidColor}" font-size="9" font-weight="900">${labelText}</text>
                 </svg>
             `;
         }
@@ -535,14 +572,15 @@
             }
 
             const showColor = isKnown || isRevealPhase;
-            const liquidColor = showColor ? getLiquidColorByDegree(glass.currentDegree) : '#d4af37';
+            const liquidColor = showColor ? getLiquidColorByDegree(glass.currentDegree, glass.isDegreeX) : '#d4af37';
+            const glowStyle = (showColor && glass.isDegreeX) ? 'filter: drop-shadow(0 0 8px rgba(125, 211, 252, 0.9));' : '';
 
             return `
-                <svg class="w-14 h-16 sm:w-16 sm:h-20 drop-shadow-md" viewBox="0 0 64 72" fill="none">
+                <svg class="w-14 h-16 sm:w-16 sm:h-20 drop-shadow-md" style="${glowStyle}" viewBox="0 0 64 72" fill="none">
                     <path d="M21 65h22" stroke="rgba(255,255,255,0.65)" stroke-width="2.5" stroke-linecap="round"/>
                     <path d="M32 45v20" stroke="rgba(255,255,255,0.55)" stroke-width="2.4" stroke-linecap="round"/>
                     <path d="M16 24h32c0 11-6.5 21-16 21S16 35 16 24z"
-                        fill="${liquidColor}" fill-opacity="${showColor ? '0.85' : '0.68'}"/>
+                        fill="${liquidColor}" fill-opacity="${showColor ? '0.88' : '0.68'}"/>
                     <ellipse cx="32" cy="24" rx="16" ry="2.6" fill="${liquidColor}" fill-opacity="0.95"/>
                     <path d="M14 12h36v11c0 12-7.5 22-18 22S14 35 14 23V12z"
                         fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.6)" stroke-width="2" stroke-linejoin="round"/>
@@ -552,134 +590,322 @@
         }
 
         // ==========================================
-        // 3. ゲーム定数・マスターデータ
+        // 3. レベル管理＆動的マスターデータ
         // ==========================================
-        const SPECIAL_RULES = [
-            {
-                id: 'double',
-                name: '【ダブル】',
-                desc: 'このターン内で消費・会得するコインの量が2倍になる。'
-            },
-            {
-                id: 'devil',
-                name: '【悪魔の誘い】',
-                desc: 'このターン選択できるお酒のうちどれか1本が確定で度数10になる。'
-            },
-            {
-                id: 'chaos',
-                name: '【混沌としてる曖昧な世界】',
-                desc: '全員の持っているカードが全てランダムなものに変化する。'
-            },
-            {
-                id: 'greed',
-                name: '【強欲Time】',
-                desc: 'このターン選択できるお酒の度数が全て5以上になる。'
-            },
-            {
-                id: 'tax',
-                name: '【年貢の納め時】',
-                desc: '全プレイヤーはこのターン中、カードを使用するたび30コイン消費する。'
-            },
-            {
-                id: 'overkill',
-                name: '【終杯宣言】',
-                desc: 'このターン全プレイヤーはオーバーキル(上限値+5)でしか倒せない。オーバーキルでない場合、上限値-6の酔い度に戻る。'
-            },
-            {
-                id: 'gamble',
-                name: '【大博打】',
-                desc: 'このターン全プレイヤーはカードを使用することができない。'
-            },
-            {
-                id: 'unfair',
-                name: '【不公平な審判】',
-                desc: 'ルール確認後、ランダムなプレイヤー1人の酔い度を+5にし、加えて他のプレイヤーのうちの1人の酔い度を-10にする。'
-            },
-            {
-                id: 'salvation',
-                name: '【救済と厄災】',
-                desc: 'このターン選択できるお酒は度数8か-3の2種類のみになる。'
-            },
-            {
-                id: 'feast',
-                name: '【最高の晩餐】',
-                desc: '-3以外の全ての度数が2倍になる。カード【ガベル】と【紅の先の深淵】をこのターン中使用禁止にする。'
+        function getCurrentLevel() {
+            if (gameState.turn <= 9) return 1;
+            if (gameState.turn <= 19) return 2;
+            if (gameState.turn <= 29) return 3;
+            return 4; // Level・X (30ターン目〜)
+        }
+
+        function getLevelLabel(lv = getCurrentLevel()) {
+            if (lv === 1) return 'Level・Ⅰ';
+            if (lv === 2) return 'Level・Ⅱ';
+            if (lv === 3) return 'Level・Ⅲ';
+            return 'Level・X';
+        }
+
+        function getHandLimit(lv = getCurrentLevel()) {
+            if (lv === 1) return 5;
+            if (lv === 2 || lv === 3) return 8;
+            return 12;
+        }
+
+        function getTurnDrawCount(lv = getCurrentLevel()) {
+            if (gameState.turn < 3) return 0;
+            if (lv >= 4) return 2;
+            return 1;
+        }
+
+        function getCoinMultiplier() {
+            if (!gameState.activeRule || gameState.activeRule.id !== 'double') return 1;
+            const lv = getCurrentLevel();
+            if (lv === 1) return 2;
+            if (lv === 2) return 3;
+            return 4;
+        }
+
+        // 現在順位の計算（〈上限値 - 現在の酔い度〉が大きい人ほど上位、一番小さい人が最下位）
+        function getPlayerRankMargin(player) {
+            return player.maxLimit - player.drunk;
+        }
+
+        function isPlayerLastPlace(player) {
+            const alive = getAlivePlayers();
+            if (alive.length <= 1) return false;
+            const minMargin = Math.min(...alive.map(p => getPlayerRankMargin(p)));
+            return getPlayerRankMargin(player) === minMargin;
+        }
+
+        function getDynamicEventsForLevel(lv = getCurrentLevel()) {
+            const coinMultName = lv === 1 ? '【ダブル】' : (lv === 2 ? '【トリプル】' : '【クワトロ】');
+            const coinMultVal = lv === 1 ? 2 : (lv === 2 ? 3 : 4);
+
+            const devilName = lv >= 4 ? '【死神の迎え】' : '【悪魔の誘い】';
+            const devilDesc = lv === 1
+                ? 'このターン選択できるお酒のうちどれか1本が確定で度数10になる。'
+                : (lv === 2
+                    ? 'このターン選択できるお酒のうちどれか1本が確定で度数20になる。'
+                    : (lv === 3
+                        ? 'このターン選択できるお酒のうちどれか1本が確定で度数30になる。'
+                        : 'このターン選択できるお酒のうちどれか1本が確定で度数Xになる。(度数X、とにかくヤバい、壊す以外を無効化する。)'));
+
+            const greedName = lv >= 4 ? '【終焉を告げる刻】' : '【強欲Time】';
+            const greedDesc = lv <= 2
+                ? 'このターン選択できるお酒の度数が全て5以上になる。'
+                : (lv === 3
+                    ? 'このターン選択できるお酒の度数が全て8以上になる。'
+                    : 'このターン選択できるお酒の度数が全て15以上になる。');
+
+            const overkillDesc = lv <= 2
+                ? 'このターン全プレイヤーはオーバーキル(上限値+5)でしか倒せない。オーバーキルでない場合、上限値-6の酔い度に戻る。'
+                : 'このターン全プレイヤーはオーバーキル(上限値+10)でしか倒せない。オーバーキルでない場合、上限値-15の酔い度に戻る。';
+
+            const gambleName = lv >= 4 ? '【運命の終着点】' : '【大博打】';
+            const gambleDesc = lv <= 3
+                ? 'このターン全プレイヤーはカードを使用することができない。'
+                : 'このターン全プレイヤーはカードを使用することができない。各プレイヤーは50%でこのターンの酔い度上昇値を0にする。';
+
+            const salvationName = lv >= 4 ? '【彼女が微笑む先は】' : '【救済と厄災】';
+            const salvationDesc = lv <= 2
+                ? 'このターン選択できるお酒は度数8か-3の2種類のみになる。'
+                : (lv === 3
+                    ? 'このターン選択できるお酒は度数15か-3の2種類のみになる。'
+                    : 'このターン選択できるお酒は度数30か-10の2種類のみになる。');
+
+            const list = [
+                {
+                    id: 'double',
+                    name: coinMultName,
+                    desc: `このターン内で消費・会得するコインの量が${coinMultVal}倍になる。`
+                },
+                {
+                    id: 'devil',
+                    name: devilName,
+                    desc: devilDesc
+                },
+                {
+                    id: 'chaos',
+                    name: '【混沌としてる曖昧な世界】',
+                    desc: '全員の持っているカードが全てランダムなものに変化する。'
+                },
+                {
+                    id: 'greed',
+                    name: greedName,
+                    desc: greedDesc
+                },
+                {
+                    id: 'tax',
+                    name: '【年貢の納め時】',
+                    desc: '全プレイヤーはこのターン中、カードを使用するたび30コイン消費する。'
+                },
+                {
+                    id: 'overkill',
+                    name: '【終杯宣言】',
+                    desc: overkillDesc
+                },
+                {
+                    id: 'gamble',
+                    name: gambleName,
+                    desc: gambleDesc
+                },
+                {
+                    id: 'unfair',
+                    name: '【不公平な審判】',
+                    desc: 'ルール確認後、ランダムなプレイヤー1人の酔い度を+5にし、加えて他のプレイヤーのうちの1人の酔い度を-10にする。'
+                },
+                {
+                    id: 'salvation',
+                    name: salvationName,
+                    desc: salvationDesc
+                },
+                {
+                    id: 'feast',
+                    name: '【最高の晩餐】',
+                    desc: '-3以外の全ての度数が2倍になる。カード【ガベル】と【紅の先の深淵】をこのターン中使用禁止にする。'
+                }
+            ];
+
+            if (lv >= 3) {
+                list.push({
+                    id: 'impulse',
+                    name: '【衝動】',
+                    desc: 'このイベント確認後、このターンのホストはこのターン含む4ターン衝動状態になり、無敵となる。その4ターン内に自身の酔い度を60以上上昇させると衝動状態が解除され、自身の上限値の5分の2の酔い度になる(無敵も解除)。60未満だった場合は即退場となる。'
+                });
+                list.push({
+                    id: 'drinktogether',
+                    name: '【共に酔い潰れる日まで】',
+                    desc: '全プレイヤー、それぞれの現在の酔い度により、イベント確認後酔い度を上限、減少させる。(ピンチ時以外はオススメしない。)'
+                });
             }
+
+            return list;
+        }
+
+        const BASE_CARD_DEFS = [
+            { id: 'lighter', targetGlass: true },
+            { id: 'twohand', targetGlass: false },
+            { id: 'icepick', targetGlass: false },
+            { id: 'snakefang', targetGlass: true },
+            { id: 'gavel', targetGlass: true },
+            { id: 'goldcoin', targetGlass: true },
+            { id: 'joker', targetGlass: false },
+            { id: 'whiterose', targetGlass: false },
+            { id: 'crimsonabyss', targetGlass: false },
+            { id: 'madlove', targetGlass: false },
+            { id: 'letter', targetGlass: false }
         ];
 
-        const CARD_TYPES = [
-            {
-                id: 'lighter',
-                name: '【ライター】',
-                icon: '🔥',
-                targetGlass: true,
-                desc: 'グラス１つを選択し、その度数を確認できる。50%で追加で残りのグラスのうちのランダムな1つの度数も確認できる。'
-            },
-            {
-                id: 'twohand',
-                name: '【トゥーハンド】',
-                icon: '🙌',
-                targetGlass: false,
-                desc: '飲む際に選択するグラスを２つにする。50%の確率でこのターンの酔い度上昇値を4にする。既にこのターンに他プレイヤーがこのカードを使用している場合使用不可。このカードを使用すると強制的にグラス選択に移る。'
-            },
-            {
-                id: 'icepick',
-                name: '【アイスピック】',
-                icon: '🧊',
-                targetGlass: false,
-                desc: '自分の酔い度を-10にし、自身の上限値をこのゲーム中-5にする。'
-            },
-            {
-                id: 'snakefang',
-                name: '【蛇の牙】',
-                icon: '🐍',
-                targetGlass: true,
-                desc: '選んだグラス１つの酔い度を2倍にする。30%でこのカードは消費されない。この効果はこのターン中続く。（選択済みグラスにも使用可）',
-                descLate: '選んだグラス１つの酔い度を3倍にする。30%でこのカードは消費されない。この効果はこのターン中続く。（選択済みグラスにも使用可）'
-            },
-            {
-                id: 'gavel',
-                name: '【ガベル】',
-                icon: '🔨',
-                targetGlass: true,
-                desc: '選択したグラス１つを叩き割り強制的に次のプレイヤーの番に移る。'
-            },
-            {
-                id: 'goldcoin',
-                name: '【純金のコイン】',
-                icon: '🪙',
-                targetGlass: true,
-                desc: 'コイントスの裏表で選択したグラス１つの酔い度を10か-3にする。この効果はこのターン中続く。（選択済みグラスにも使用可）'
-            },
-            {
-                id: 'joker',
-                name: '【トランプのjoker】',
-                icon: '🃏',
-                targetGlass: false,
-                desc: '自分の手札のカードを全てランダムなものに変える。30%の確率で追加で【ライター】を1枚会得する。'
-            },
-            {
-                id: 'whiterose',
-                name: '【純白の薔薇】',
-                icon: '🤍',
-                targetGlass: false,
-                desc: '自分のこのターンの酔い度上昇値を0にする。次のターン開始時に会得できるカードが0枚になる。'
-            },
-            {
-                id: 'crimsonabyss',
-                name: '【紅の先の深淵】',
-                icon: '💄',
-                targetGlass: false,
-                desc: 'このターン中の自身の酔い度上昇を全て相手に転嫁する。このカードを使用した際に、強制的にグラス選択に移る。（どちらとも使用した場合は双方に酔い度上昇5）'
-            },
-            {
-                id: 'madlove',
-                name: '【狂乱の愛】',
-                icon: '💞',
-                targetGlass: false,
-                desc: 'このターンの終了直前（⑥終了時）に自身と相手の酔い度を足して2人で分け合う。次のターン、自身はカードの使用を禁止する。'
+        function getCardDisplayInfo(card, lv = getCurrentLevel()) {
+            const id = typeof card === 'string' ? card : card.id;
+            switch (id) {
+                case 'lighter':
+                    return {
+                        name: '【ライター】',
+                        icon: '🔥',
+                        desc: 'グラス１つを選択し、その度数を確認できる。50%で追加で残りのグラスのうちのランダムな1つの度数も確認できる。'
+                    };
+                case 'twohand':
+                    return {
+                        name: '【トゥーハンド】',
+                        icon: '🙌',
+                        desc: lv <= 2
+                            ? '飲む際に選択するグラスを２つにする。50%の確率でこのターンの酔い度上昇値を4にする。既にこのターンに他プレイヤーがこのカードを使用している場合使用不可。このカードを使用すると強制的にグラス選択に移る。'
+                            : '飲む際に選択するグラスを２つにする。25%の確率で酔い度上昇値を5、25%の確率で10にする。既にこのターンに他プレイヤーがこのカードを使用している場合使用不可。このカードを使用すると強制的にグラス選択に移る。'
+                    };
+                case 'icepick':
+                    if (lv <= 2) {
+                        return {
+                            name: '【アイスピック】',
+                            icon: '🧊',
+                            desc: '自分の酔い度を-10にし、自身の上限値をこのゲーム中-5にする。'
+                        };
+                    } else if (lv === 3) {
+                        return {
+                            name: '【アイスピック】',
+                            icon: '🧊',
+                            desc: '自分の酔い度を-20にし、自身の上限値をこのゲーム中-10にする。'
+                        };
+                    } else {
+                        return {
+                            name: '【本物のナイフ】',
+                            icon: '🔪',
+                            desc: '自分の酔い度を-30にし、自身の上限値をこのゲーム中-15にする。'
+                        };
+                    }
+                case 'snakefang':
+                    if (lv === 1) {
+                        return {
+                            name: '【蛇の牙】',
+                            icon: '🐍',
+                            desc: '選んだグラス１つの酔い度を2倍にする。30%でこのカードは消費されない。この効果はこのターン中続く。（選択済みグラスにも使用可）'
+                        };
+                    } else if (lv === 2) {
+                        return {
+                            name: '【蛇の牙】',
+                            icon: '🐍',
+                            desc: '選んだグラス１つの酔い度を3倍にする。30%でこのカードは消費されない。この効果はこのターン中続く。（選択済みグラスにも使用可）'
+                        };
+                    } else if (lv === 3) {
+                        return {
+                            name: '【蛇の牙】',
+                            icon: '🐍',
+                            desc: '選んだグラス１つの酔い度を4倍にする。30%でこのカードは消費されない。この効果はこのターン中続く。（選択済みグラスにも使用可）'
+                        };
+                    } else {
+                        return {
+                            name: '【女神の祝福】',
+                            icon: '🪽',
+                            desc: '選んだグラス１つの酔い度を5倍にする。30%でこのカードは消費されない。この効果はこのターン中続く。（選択済みグラスにも使用可）'
+                        };
+                    }
+                case 'gavel':
+                    return {
+                        name: '【ガベル】',
+                        icon: '🔨',
+                        desc: '選択したグラス１つを叩き割り強制的に次のプレイヤーの番に移る。'
+                    };
+                case 'goldcoin':
+                    if (lv === 1) {
+                        return {
+                            name: '【純金のコイン】',
+                            icon: '🪙',
+                            desc: 'コイントスの裏表で選択したグラス１つの酔い度を10か-3にする。この効果はこのターン中続く。（選択済みグラスにも使用可）'
+                        };
+                    } else if (lv === 2) {
+                        return {
+                            name: '【純金のコイン】',
+                            icon: '🪙',
+                            desc: 'コイントスの裏表で選択したグラス１つの酔い度を15か-3にする。この効果はこのターン中続く。（選択済みグラスにも使用可）'
+                        };
+                    } else if (lv === 3) {
+                        return {
+                            name: '【純金のコイン】',
+                            icon: '🪙',
+                            desc: 'コイントスの裏表で選択したグラス１つの酔い度を30か-5にする。この効果はこのターン中続く。（選択済みグラスにも使用可）'
+                        };
+                    } else {
+                        return {
+                            name: '【神々の遊び】',
+                            icon: '🪙',
+                            desc: 'コイントスの裏表で選択したグラス１つの酔い度を50か-8にする。この効果はこのターン中続く。（選択済みグラスにも使用可）'
+                        };
+                    }
+                case 'joker':
+                    if (lv === 1) {
+                        return {
+                            name: '【トランプのjoker】',
+                            icon: '🃏',
+                            desc: '自分の手札のカードを全てランダムなものに変える。30%の確率で追加で【ライター】を1枚会得する。'
+                        };
+                    } else if (lv <= 3) {
+                        return {
+                            name: '【トランプのjoker】',
+                            icon: '🃏',
+                            desc: '自分の手札のカードを全てランダムなものに変える。100%の確率でランダムなカード1枚会得する。'
+                        };
+                    } else {
+                        return {
+                            name: '【勝利への切り札】',
+                            icon: '🃏',
+                            desc: '自分の手札のカードを全てランダムなものに変える。100%の確率でランダムなカード2枚会得する。'
+                        };
+                    }
+                case 'whiterose':
+                    return {
+                        name: '【純白の薔薇】',
+                        icon: '🤍',
+                        desc: '自分のこのターンの酔い度上昇値を0にする。次のターン開始時に会得できるカードが0枚になる。'
+                    };
+                case 'crimsonabyss':
+                    return {
+                        name: '【紅の先の深淵】',
+                        icon: '💄',
+                        desc: 'このターン中の自身の酔い度上昇を全て相手に転嫁する。このカードを使用した際に、強制的にグラス選択に移る。（どちらとも使用した場合は双方に酔い度上昇5）'
+                    };
+                case 'madlove':
+                    return {
+                        name: '【狂乱の愛】',
+                        icon: '💞',
+                        desc: 'このターンの終了直前（⑥終了時）に自身と相手の酔い度を足して2人で分け合う。次のターン、自身はカードの使用を禁止する。'
+                    };
+                case 'letter':
+                    return {
+                        name: '【伝書鳩の手紙】',
+                        icon: '🕊️',
+                        desc: lv <= 3
+                            ? 'このカード以外のランダムなカード2枚を会得する。'
+                            : 'このカード以外のランダムなカード3枚を会得する。'
+                    };
+                default:
+                    return { name: '【カード】', icon: '🃏', desc: '' };
             }
-        ];
+        }
+
+        function getCardDescription(card) {
+            return getCardDisplayInfo(card).desc;
+        }
 
         const EVENT_REROLL_COSTS = [50, 100, 200];
         const DRINK_REROLL_COSTS = [0, 50, 100, 200, 250];
@@ -710,6 +936,7 @@
             turnOrder: [],
             currentActorPos: 0,
             activeRule: null,
+            impulseBannedThisTurn: false,
             eventRerollCount: 0,
             drinkRerollCount: 0,
             drinks: [],
@@ -849,7 +1076,8 @@
                     skipNextCardDraw: false,
                     turnCrimsonAbyss: false,
                     turnMadLove: false,
-                    banCardNextTurn: false
+                    banCardNextTurn: false,
+                    impulse: null // { remainingTurns: 4, gainedDrunk: 0 }
                 });
             }
 
@@ -863,6 +1091,7 @@
                 turnOrder: [],
                 currentActorPos: 0,
                 activeRule: null,
+                impulseBannedThisTurn: false,
                 eventRerollCount: 0,
                 drinkRerollCount: 0,
                 drinks: [],
@@ -883,7 +1112,134 @@
 
             addLog('ゲーム開始！全プレイヤーに初期コイン350が配布されました。');
             setupTurnOrder(true);
-            startPhase1();
+            beginTurnWithLevelCheck();
+        }
+        function drawRandomCard(excludeId = null) {
+            const is2P = gameState.initialPlayerCount === 2;
+            const lv = getCurrentLevel();
+
+            let weights;
+            if (is2P) {
+                if (lv === 1) {
+                    weights = [
+                        { id: 'lighter', w: 35 },
+                        { id: 'twohand', w: 10 },
+                        { id: 'icepick', w: 10 },
+                        { id: 'snakefang', w: 5 },
+                        { id: 'gavel', w: 10 },
+                        { id: 'goldcoin', w: 10 },
+                        { id: 'joker', w: 10 },
+                        { id: 'whiterose', w: 5 },
+                        { id: 'crimsonabyss', w: 5 }
+                    ];
+                } else if (lv === 2) {
+                    weights = [
+                        { id: 'lighter', w: 25 },
+                        { id: 'twohand', w: 10 },
+                        { id: 'icepick', w: 5 },
+                        { id: 'snakefang', w: 10 },
+                        { id: 'gavel', w: 5 },
+                        { id: 'goldcoin', w: 10 },
+                        { id: 'joker', w: 10 },
+                        { id: 'whiterose', w: 5 },
+                        { id: 'crimsonabyss', w: 10 },
+                        { id: 'madlove', w: 10 }
+                    ];
+                } else if (lv === 3) {
+                    weights = [
+                        { id: 'lighter', w: 25 },
+                        { id: 'twohand', w: 10 },
+                        { id: 'icepick', w: 5 },
+                        { id: 'snakefang', w: 10 },
+                        { id: 'gavel', w: 5 },
+                        { id: 'goldcoin', w: 10 },
+                        { id: 'joker', w: 10 },
+                        { id: 'whiterose', w: 5 },
+                        { id: 'crimsonabyss', w: 10 },
+                        { id: 'madlove', w: 5 },
+                        { id: 'letter', w: 5 }
+                    ];
+                } else {
+                    weights = [
+                        { id: 'lighter', w: 25 },
+                        { id: 'twohand', w: 10 },
+                        { id: 'icepick', w: 10 },
+                        { id: 'snakefang', w: 10 },
+                        { id: 'gavel', w: 5 },
+                        { id: 'goldcoin', w: 10 },
+                        { id: 'joker', w: 10 },
+                        { id: 'crimsonabyss', w: 10 },
+                        { id: 'madlove', w: 5 },
+                        { id: 'letter', w: 5 }
+                    ];
+                }
+            } else {
+                if (lv === 1) {
+                    weights = [
+                        { id: 'lighter', w: 35 },
+                        { id: 'twohand', w: 10 },
+                        { id: 'icepick', w: 10 },
+                        { id: 'snakefang', w: 10 },
+                        { id: 'gavel', w: 10 },
+                        { id: 'goldcoin', w: 15 },
+                        { id: 'joker', w: 10 },
+                        { id: 'whiterose', w: 10 }
+                    ];
+                } else if (lv === 2) {
+                    weights = [
+                        { id: 'lighter', w: 25 },
+                        { id: 'twohand', w: 10 },
+                        { id: 'icepick', w: 10 },
+                        { id: 'snakefang', w: 15 },
+                        { id: 'gavel', w: 10 },
+                        { id: 'goldcoin', w: 20 },
+                        { id: 'joker', w: 10 },
+                        { id: 'whiterose', w: 10 }
+                    ];
+                } else if (lv === 3) {
+                    weights = [
+                        { id: 'lighter', w: 25 },
+                        { id: 'twohand', w: 10 },
+                        { id: 'icepick', w: 10 },
+                        { id: 'snakefang', w: 15 },
+                        { id: 'gavel', w: 10 },
+                        { id: 'goldcoin', w: 15 },
+                        { id: 'joker', w: 10 },
+                        { id: 'whiterose', w: 10 },
+                        { id: 'letter', w: 5 }
+                    ];
+                } else {
+                    weights = [
+                        { id: 'lighter', w: 25 },
+                        { id: 'twohand', w: 10 },
+                        { id: 'icepick', w: 10 },
+                        { id: 'snakefang', w: 15 },
+                        { id: 'gavel', w: 10 },
+                        { id: 'goldcoin', w: 15 },
+                        { id: 'joker', w: 10 },
+                        { id: 'letter', w: 5 }
+                    ];
+                }
+            }
+
+            if (excludeId) {
+                weights = weights.filter(item => item.id !== excludeId);
+            }
+
+            const total = weights.reduce((sum, item) => sum + item.w, 0);
+            let r = Math.random() * total;
+            let chosenId = weights[0].id;
+            for (const item of weights) {
+                if (r < item.w) {
+                    chosenId = item.id;
+                    break;
+                }
+                r -= item.w;
+            }
+
+            const base = BASE_CARD_DEFS.find(c => c.id === chosenId) || BASE_CARD_DEFS[0];
+            const info = getCardDisplayInfo(chosenId);
+            return { ...base, ...info, uid: cardUidCounter++ };
         }
 
         function getAlivePlayers() {
@@ -940,86 +1296,6 @@
             gameState.turnOrder = order;
         }
 
-        function getCardDescription(card) {
-            if (card.id === 'snakefang' && gameState.turn >= 10 && card.descLate) {
-                return card.descLate;
-            }
-            return card.desc;
-        }
-
-        function drawRandomCard() {
-            const is2P = gameState.initialPlayerCount === 2;
-            const isLate = gameState.turn >= 10;
-
-            let weights;
-            if (is2P) {
-                if (!isLate) {
-                    weights = [
-                        { id: 'lighter', w: 35 },
-                        { id: 'twohand', w: 10 },
-                        { id: 'icepick', w: 10 },
-                        { id: 'snakefang', w: 5 },
-                        { id: 'gavel', w: 10 },
-                        { id: 'goldcoin', w: 10 },
-                        { id: 'joker', w: 10 },
-                        { id: 'whiterose', w: 5 },
-                        { id: 'crimsonabyss', w: 5 }
-                    ];
-                } else {
-                    weights = [
-                        { id: 'lighter', w: 25 },
-                        { id: 'twohand', w: 10 },
-                        { id: 'icepick', w: 5 },
-                        { id: 'snakefang', w: 10 },
-                        { id: 'gavel', w: 5 },
-                        { id: 'goldcoin', w: 10 },
-                        { id: 'joker', w: 10 },
-                        { id: 'whiterose', w: 5 },
-                        { id: 'crimsonabyss', w: 10 },
-                        { id: 'madlove', w: 10 }
-                    ];
-                }
-            } else {
-                if (!isLate) {
-                    weights = [
-                        { id: 'lighter', w: 35 },
-                        { id: 'twohand', w: 10 },
-                        { id: 'icepick', w: 10 },
-                        { id: 'snakefang', w: 10 },
-                        { id: 'gavel', w: 10 },
-                        { id: 'goldcoin', w: 15 },
-                        { id: 'joker', w: 10 },
-                        { id: 'whiterose', w: 10 }
-                    ];
-                } else {
-                    weights = [
-                        { id: 'lighter', w: 25 },
-                        { id: 'twohand', w: 15 },
-                        { id: 'icepick', w: 10 },
-                        { id: 'snakefang', w: 15 },
-                        { id: 'gavel', w: 10 },
-                        { id: 'goldcoin', w: 20 },
-                        { id: 'joker', w: 10 },
-                        { id: 'whiterose', w: 5 }
-                    ];
-                }
-            }
-
-            const total = weights.reduce((sum, item) => sum + item.w, 0);
-            let r = Math.random() * total;
-            let chosenId = weights[0].id;
-            for (const item of weights) {
-                if (r < item.w) {
-                    chosenId = item.id;
-                    break;
-                }
-                r -= item.w;
-            }
-
-            const def = CARD_TYPES.find(c => c.id === chosenId) || CARD_TYPES[0];
-            return { ...def, uid: cardUidCounter++ };
-        }
-
         function addLog(text) {
             const entry = `[T${gameState.turn}] ${text}`;
             gameState.logs.unshift(entry);
@@ -1051,11 +1327,88 @@
         }
 
         // ==========================================
-        // 7. フェーズ①（ホスト・順番確認）＆ フェーズ②（特殊ルール）
+        // 7. レベルアップ確認 ＆ フェーズ①・②
         // ==========================================
+        function beginTurnWithLevelCheck() {
+            const t = gameState.turn;
+            if (t === 10 || t === 20 || t === 30) {
+                showLevelUpModal(t);
+            } else {
+                startPhase1();
+            }
+        }
+
+        function showLevelUpModal(turnNum) {
+            playSound('event');
+            const titleEl = document.getElementById('levelup-title');
+            const subEl = document.getElementById('levelup-subtitle');
+            const listEl = document.getElementById('levelup-changes-list');
+
+            if (turnNum === 10) {
+                titleEl.textContent = 'LEVEL UP!';
+                subEl.textContent = 'Level・Ⅰ → Level・Ⅱ';
+                listEl.innerHTML = `
+                    <div class="font-bold text-amber-300">・お酒の度数とカードの出現確率変更</div>
+                    <div class="font-bold text-amber-300">・一部カードとイベントの効果変更</div>
+                    <div class="pl-3 text-slate-300 text-xs space-y-1">
+                        <div>- 【蛇の牙】が2倍 → <strong>3倍</strong> に強化</div>
+                        <div>- 【トランプのjoker】の追加効果が <strong>100%ランダムカード1枚会得</strong> に強化</div>
+                        <div>- 【純金のコイン】が <strong>15 か -3</strong>（度数20未満の強化）に変化</div>
+                        <div>- 【ダブル】→【トリプル】（コイン3倍）、【悪魔の誘い】が確定で <strong>度数20</strong>（追加コイン60枚）に変化</div>
+                    </div>
+                    <div class="font-bold text-amber-300">・カードの所有上限を 5枚 → 8枚 に増加</div>
+                `;
+                addLog('⬆️ LEVEL UP! Level・Ⅰ → Level・Ⅱ に上昇しました！');
+            } else if (turnNum === 20) {
+                titleEl.textContent = 'LEVEL UP!';
+                subEl.textContent = 'Level・Ⅱ → Level・Ⅲ';
+                listEl.innerHTML = `
+                    <div class="font-bold text-amber-300">・新たなお酒の度数とカード、イベントの追加</div>
+                    <div class="pl-3 text-slate-300 text-xs space-y-1">
+                        <div>- 新度数 <strong>15（紫色・50コイン）</strong>・<strong>30（薄黄色・60コイン）</strong> が登場</div>
+                        <div>- 新カード 🕊️<strong>【伝書鳩の手紙】</strong>（他のランダムカード2枚会得）を追加</div>
+                        <div>- 新イベント <strong>【衝動】</strong>（最下位ホスト＆酔い度75%以上時出現）・<strong>【共に酔い潰れる日まで】</strong> を追加</div>
+                    </div>
+                    <div class="font-bold text-amber-300">・お酒の度数とカードの出現確率変更</div>
+                    <div class="font-bold text-amber-300">・一部カードとイベントの効果変更</div>
+                    <div class="pl-3 text-slate-300 text-xs space-y-1">
+                        <div>- 【蛇の牙】4倍化、【アイスピック】-20/-10化、【純金のコイン】30/-5化、【トゥーハンド】25%で5/25%で10化</div>
+                        <div>- 【トリプル】→【クワトロ】（4倍）、【悪魔の誘い】度数30化、【強欲Time】8以上化、【終杯宣言】+10/-15化、【救済と厄災】15/-3化</div>
+                    </div>
+                `;
+                addLog('⬆️ LEVEL UP! Level・Ⅱ → Level・Ⅲ に上昇しました！');
+            } else if (turnNum === 30) {
+                titleEl.textContent = 'FINAL LEVEL UP!';
+                subEl.textContent = 'Level・Ⅲ → Level・X';
+                listEl.innerHTML = `
+                    <div class="font-bold text-amber-300">・お酒の度数とカードの出現確率変更</div>
+                    <div class="font-bold text-amber-300">・一部カードとイベントの効果、名称変更</div>
+                    <div class="pl-3 text-slate-300 text-xs space-y-1">
+                        <div>- 【蛇の牙】→🪽<strong>【女神の祝福】</strong>（5倍化）、【アイスピック】→🔪<strong>【本物のナイフ】</strong>（-30/-15）</div>
+                        <div>- 【トランプのjoker】→🃏<strong>【勝利への切り札】</strong>（100%で2枚会得）、【純金のコイン】→🪙<strong>【神々の遊び】</strong>（50/-8）</div>
+                        <div>- 【伝書鳩の手紙】が <strong>3枚会得</strong> に強化</div>
+                        <div>- 【悪魔の誘い】→<strong>【死神の迎え】</strong>（<strong>度数X</strong>：上限半分or80の大きい方／破壊以外無効／150コイン）</div>
+                        <div>- 【強欲Time】→<strong>【終焉を告げる刻】</strong>（15以上）、【大博打】→<strong>【運命の終着点】</strong>（50%で上昇0）、【救済と厄災】→<strong>【彼女が微笑む先は】</strong>（30/-10）</div>
+                    </div>
+                    <div class="font-bold text-amber-300">・カードの所有上限を 8枚 → 12枚 に増加</div>
+                    <div class="font-bold text-amber-300">・毎ターン開始時に全プレイヤー貰えるカードを 2枚 に増加</div>
+                `;
+                addLog('⬆️ FINAL LEVEL UP! Level・Ⅲ → Level・X に到達しました！');
+            }
+
+            document.getElementById('levelup-modal').classList.remove('hidden');
+        }
+
+        function confirmLevelUpModal() {
+            playSound('click');
+            document.getElementById('levelup-modal').classList.add('hidden');
+            startPhase1();
+        }
+
         function startPhase1() {
             gameState.phase = 'PHASE1';
             gameState.activeRule = null;
+            gameState.impulseBannedThisTurn = false;
             gameState.eventRerollCount = 0;
             gameState.drinkRerollCount = 0;
             gameState.twoHandUsedThisTurn = false;
@@ -1068,13 +1421,14 @@
             gameState.players.forEach(p => {
                 p.drinksToPick = 1;
                 p.turnTwoHand = false;
-                p.turnTwoHandCap4 = false;
+                p.turnTwoHandFixedVal = null;
                 p.turnWhiteRose = false;
                 p.turnCrimsonAbyss = false;
                 p.turnMadLove = false;
             });
 
-            if (gameState.turn >= 3) {
+            const drawCount = getTurnDrawCount();
+            if (drawCount > 0) {
                 gameState.turnOrder.forEach(pIdx => {
                     const p = gameState.players[pIdx];
                     if (p.isCpu) return;
@@ -1082,11 +1436,12 @@
                         p.skipNextCardDraw = false;
                         addLog(`${p.name} は【純白の薔薇】の反動で今ターンのカード配布なし。`);
                     } else {
-                        const card = drawRandomCard();
-                        p.hand.push(card);
+                        for (let k = 0; k < drawCount; k++) {
+                            p.hand.push(drawRandomCard());
+                        }
                     }
                 });
-                addLog('3ターン目以降ボーナス：全プレイヤーにカードを1枚ずつ配布しました。');
+                addLog(`ターン開始ボーナス：全プレイヤーにカードを${drawCount}枚ずつ配布しました。`);
             }
 
             updateHeaderStatus(`TURN ${gameState.turn}`, '① ホスト・順番確認');
@@ -1130,9 +1485,10 @@
 
         function checkDiscardQueueAndProceed() {
             playSound('click');
+            const limit = getHandLimit();
             const needDiscard = gameState.turnOrder
                 .map(idx => gameState.players[idx])
-                .filter(p => !p.isCpu && p.hand.length >= 6);
+                .filter(p => !p.isCpu && p.hand.length > limit);
 
             if (needDiscard.length > 0) {
                 gameState.discardQueue = needDiscard.map(p => p.index);
@@ -1149,32 +1505,37 @@
                 return;
             }
 
+            const limit = getHandLimit();
             const pIdx = gameState.discardQueue[0];
             const p = gameState.players[pIdx];
-            if (p.hand.length <= 5) {
+            if (p.hand.length <= limit) {
                 gameState.discardQueue.shift();
                 openNextDiscardModal();
                 return;
             }
 
-            const rem = p.hand.length - 5;
+            const rem = p.hand.length - limit;
             document.getElementById('discard-player-name').textContent = p.name;
+            document.getElementById('discard-limit-text').textContent = limit;
             document.getElementById('discard-remaining-count').textContent = rem;
 
             const listEl = document.getElementById('discard-cards-list');
-            listEl.innerHTML = p.hand.map(c => `
-                <button type="button" onclick="discardCardFromHand(${p.index}, ${c.uid})"
-                    class="card-item p-3 rounded-2xl text-left flex flex-col justify-between h-32 hover:border-rose-400">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xl">${c.icon}</span>
-                        <span class="text-[10px] px-2 py-0.5 rounded bg-rose-500/25 text-rose-200 font-bold">捨てる</span>
-                    </div>
-                    <div>
-                        <div class="font-black text-xs text-amber-200 mb-0.5">${c.name}</div>
-                        <div class="text-[10px] text-slate-300 line-clamp-2">${getCardDescription(c)}</div>
-                    </div>
-                </button>
-            `).join('');
+            listEl.innerHTML = p.hand.map(c => {
+                const info = getCardDisplayInfo(c);
+                return `
+                    <button type="button" onclick="discardCardFromHand(${p.index}, ${c.uid})"
+                        class="card-item p-3 rounded-2xl text-left flex flex-col justify-between h-32 hover:border-rose-400">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xl">${info.icon}</span>
+                            <span class="text-[10px] px-2 py-0.5 rounded bg-rose-500/25 text-rose-200 font-bold">捨てる</span>
+                        </div>
+                        <div>
+                            <div class="font-black text-xs text-amber-200 mb-0.5">${info.name}</div>
+                            <div class="text-[10px] text-slate-300 line-clamp-2">${info.desc}</div>
+                        </div>
+                    </button>
+                `;
+            }).join('');
 
             document.getElementById('discard-modal').classList.remove('hidden');
         }
@@ -1185,10 +1546,45 @@
             const idx = p.hand.findIndex(c => c.uid === uid);
             if (idx !== -1) {
                 const removed = p.hand.splice(idx, 1)[0];
-                addLog(`${p.name} は手札上限調整で ${removed.name} を破棄しました。`);
+                const info = getCardDisplayInfo(removed);
+                addLog(`${p.name} は手札上限調整で ${info.name} を破棄しました。`);
                 renderPlayersStatus();
             }
             openNextDiscardModal();
+        }
+
+        function pickRandomSpecialEvent(excludeId = null) {
+            const lv = getCurrentLevel();
+            const host = gameState.players[gameState.turnOrder[0]];
+            const alive = getAlivePlayers();
+            const allEvents = getDynamicEventsForLevel(lv);
+
+            // 【共に酔い潰れる日まで】の出現条件：誰かの酔い度が上限値の71%以上
+            const canAppearDrinkTogether = alive.some(p => p.drunk >= p.maxLimit * 0.71);
+
+            // 【衝動】の出現条件：Level 3以上 ＆ 最下位がホスト ＆ 酔い度が上限値の75%以上 ＆ このターン未禁止
+            const canAppearImpulse = lv >= 3
+                && isPlayerLastPlace(host)
+                && host.maxLimit > 0
+                && host.drunk >= host.maxLimit * 0.75
+                && !gameState.impulseBannedThisTurn
+                && excludeId !== 'impulse';
+
+            const normalPool = allEvents.filter(ev => {
+                if (ev.id === excludeId) return false;
+                if (ev.id === 'impulse') return false;
+                if (ev.id === 'drinktogether' && !canAppearDrinkTogether) return false;
+                return true;
+            });
+
+            if (canAppearImpulse) {
+                // 条件達成時は衝動が33%の確率で出現、残り67%を他イベントで均等分割
+                if (Math.random() < 0.33) {
+                    return allEvents.find(ev => ev.id === 'impulse');
+                }
+            }
+
+            return normalPool[Math.floor(Math.random() * normalPool.length)];
         }
 
         // フェーズ②：特殊ルール確認（4ターン目以降・50%発生・未発生時も再抽選可能）
@@ -1202,7 +1598,10 @@
             updateHeaderStatus(`TURN ${gameState.turn}`, '② 特殊ルール確認');
 
             if (Math.random() < 0.50) {
-                gameState.activeRule = SPECIAL_RULES[Math.floor(Math.random() * SPECIAL_RULES.length)];
+                gameState.activeRule = pickRandomSpecialEvent(null);
+                if (gameState.activeRule && gameState.activeRule.id === 'impulse') {
+                    gameState.impulseBannedThisTurn = true;
+                }
                 playSound('event');
                 addLog(`特殊ルール発生！${gameState.activeRule.name}：${gameState.activeRule.desc}`);
             } else {
@@ -1217,7 +1616,7 @@
             const host = gameState.players[gameState.turnOrder[0]];
             const rerollIdx = gameState.eventRerollCount;
             const canReroll = !host.isCpu && rerollIdx < 3;
-            const mult = (gameState.activeRule && gameState.activeRule.id === 'double') ? 2 : 1;
+            const mult = getCoinMultiplier();
             const cost = canReroll ? EVENT_REROLL_COSTS[rerollIdx] * mult : 0;
             const affordable = host.coins >= cost;
 
@@ -1265,7 +1664,7 @@
 
         function rerollEvent() {
             const host = gameState.players[gameState.turnOrder[0]];
-            const mult = (gameState.activeRule && gameState.activeRule.id === 'double') ? 2 : 1;
+            const mult = getCoinMultiplier();
             const cost = EVENT_REROLL_COSTS[gameState.eventRerollCount] * mult;
 
             if (host.coins < cost) {
@@ -1278,8 +1677,13 @@
             playSound('coin');
 
             const prevId = gameState.activeRule ? gameState.activeRule.id : null;
-            const candidates = SPECIAL_RULES.filter(r => r.id !== prevId);
-            gameState.activeRule = candidates[Math.floor(Math.random() * candidates.length)];
+            if (prevId === 'impulse') {
+                gameState.impulseBannedThisTurn = true;
+            }
+            gameState.activeRule = pickRandomSpecialEvent(prevId);
+            if (gameState.activeRule && gameState.activeRule.id === 'impulse') {
+                gameState.impulseBannedThisTurn = true;
+            }
 
             addLog(`${host.name} が ${cost}コイン消費してイベント再抽選！→ ${gameState.activeRule.name}`);
             renderPlayersStatus();
@@ -1322,12 +1726,79 @@
                         pMinus.drunk = Math.max(0, pMinus.drunk - 10);
                         addLog(`【不公平な審判】${pPlus.name} の酔い度 ${prevPlus}→${pPlus.drunk} (+5)、${pMinus.name} の酔い度 ${prevMinus}→${pMinus.drunk} (-10)！`);
                         showToast(`審判発動！${pPlus.name} (${prevPlus}→${pPlus.drunk}) / ${pMinus.name} (${prevMinus}→${pMinus.drunk})`, 'warning');
+
+                        if (pPlus.impulse) {
+                            pPlus.impulse.gainedDrunk += 5;
+                            checkImpulseAchievement(pPlus);
+                        }
                         renderPlayersStatus();
+                    }
+                }
+
+                if (gameState.activeRule.id === 'impulse') {
+                    const host = gameState.players[gameState.turnOrder[0]];
+                    host.impulse = { remainingTurns: 4, gainedDrunk: 0 };
+                    addLog(`❤️‍🔥【衝動】発動！${host.name} はこのターン含む4ターン衝動状態（無敵）になった！`);
+                    showToast(`❤️‍🔥 ${host.name} が【衝動】状態に突入！（4ターン以内に酔い度+60で達成）`, 'warning');
+                    renderPlayersStatus();
+                }
+
+                if (gameState.activeRule.id === 'drinktogether') {
+                    const alive = getAlivePlayers();
+                    let someoneElim = false;
+                    alive.forEach(p => {
+                        const pct = (p.drunk / Math.max(1, p.maxLimit)) * 100;
+                        let delta = 0;
+                        if (pct <= 20) {
+                            delta = Math.ceil(p.maxLimit * 0.50);
+                        } else if (pct <= 50) {
+                            delta = Math.ceil(p.maxLimit * 0.40);
+                        } else if (pct <= 70) {
+                            delta = Math.ceil(p.maxLimit * 0.20);
+                        } else {
+                            delta = -Math.ceil(p.maxLimit * 0.20);
+                        }
+
+                        const prev = p.drunk;
+                        p.drunk = Math.max(0, p.drunk + delta);
+                        addLog(`【共に酔い潰れる日まで】${p.name}（上限の${Math.round(pct)}%）の酔い度が ${prev} → ${p.drunk} (${delta >= 0 ? '+' + delta : delta}) に変動！`);
+
+                        if (delta > 0 && p.impulse) {
+                            p.impulse.gainedDrunk += delta;
+                            checkImpulseAchievement(p);
+                        }
+
+                        if (!p.impulse && p.drunk > p.maxLimit) {
+                            p.alive = false;
+                            someoneElim = true;
+                            gameState.eliminatedHistory.push({ turn: gameState.turn, player: p });
+                            addLog(`💥 ${p.name} が【共に酔い潰れる日まで】により酔い度 ${p.drunk}/${p.maxLimit} で退場！`);
+                        }
+                    });
+                    renderPlayersStatus();
+                    if (someoneElim) {
+                        const remAlive = getAlivePlayers();
+                        if (remAlive.length <= 1) {
+                            showFinalResult(remAlive[0] || null);
+                            return;
+                        }
+                        // 生存者が2人以上いる場合、ターン順配列から退場者を除外
+                        gameState.turnOrder = gameState.turnOrder.filter(idx => gameState.players[idx].alive);
                     }
                 }
             }
 
             startPhase3();
+        }
+
+        function checkImpulseAchievement(player) {
+            if (player.impulse && player.impulse.gainedDrunk >= 60) {
+                player.impulse = null;
+                const newDrunk = Math.ceil((player.maxLimit * 2) / 5);
+                player.drunk = newDrunk;
+                addLog(`❤️‍🔥【衝動】達成！${player.name} は酔い度上昇60以上に到達し、衝動・無敵が解除され酔い度が上限の2/5（${newDrunk}）になった！`);
+                showToast(`❤️‍🔥 ${player.name} が【衝動】達成！酔い度が ${newDrunk} にリセット！`, 'success');
+            }
         }
 
         // ==========================================
@@ -1340,107 +1811,163 @@
             renderPhase3Stage();
         }
 
+        function pickWeightedDegree(pool) {
+            const totalW = pool.reduce((s, item) => s + item.w, 0);
+            let r = Math.random() * totalW;
+            for (const item of pool) {
+                if (r < item.w) return item.deg;
+                r -= item.w;
+            }
+            return pool[0].deg;
+        }
+
         function generateDrinksForTurn() {
             const alive = getAlivePlayers();
             const count = alive.length + 1;
             const ruleId = gameState.activeRule ? gameState.activeRule.id : null;
+            const lv = getCurrentLevel();
             const allUnder50 = alive.every(p => p.maxLimit < 50);
 
-            const degrees = [];
+            const drinksList = [];
 
             for (let i = 0; i < count; i++) {
+                let deg = 5;
+
                 if (ruleId === 'greed') {
-                    const r = Math.random() * 100;
-                    if (r < 50) degrees.push(5);
-                    else if (r < 80) degrees.push(8);
-                    else degrees.push(10);
+                    if (lv <= 2) {
+                        const r = Math.random() * 100;
+                        if (r < 50) deg = 5;
+                        else if (r < 80) deg = 8;
+                        else deg = 10;
+                    } else if (lv === 3) {
+                        const opts = [8, 10, 15];
+                        deg = opts[Math.floor(Math.random() * opts.length)];
+                    } else {
+                        const opts = [15, 20, 30];
+                        deg = opts[Math.floor(Math.random() * opts.length)];
+                    }
                 } else if (ruleId === 'salvation') {
-                    degrees.push(Math.random() < 0.65 ? 8 : -3);
-                } else if (gameState.turn >= 10) {
-                    const pool = [
-                        { deg: 1, w: 3 },
+                    if (lv <= 2) {
+                        deg = Math.random() < 0.65 ? 8 : -3;
+                    } else if (lv === 3) {
+                        deg = Math.random() < 0.65 ? 15 : -3;
+                    } else {
+                        deg = Math.random() < 0.65 ? 30 : -10;
+                    }
+                } else if (lv === 1) {
+                    if (gameState.turn < 4) {
+                        const base = [1, 3, 5];
+                        deg = base[Math.floor(Math.random() * base.length)];
+                    } else {
+                        const p8 = 5;
+                        const p10 = allUnder50 ? 0 : 5;
+                        const p0 = 5;
+                        const pm3 = 10;
+                        const fixedSum = p8 + p10 + p0 + pm3;
+                        const eachNormal = (100 - fixedSum) / 3;
+                        deg = pickWeightedDegree([
+                            { deg: 1, w: eachNormal },
+                            { deg: 3, w: eachNormal },
+                            { deg: 5, w: eachNormal },
+                            { deg: 8, w: p8 },
+                            { deg: 10, w: p10 },
+                            { deg: 0, w: p0 },
+                            { deg: -3, w: pm3 }
+                        ]);
+                    }
+                } else if (lv === 2) {
+                    deg = pickWeightedDegree([
                         { deg: 3, w: 25 },
                         { deg: 5, w: 35 },
-                        { deg: 8, w: 15 },
+                        { deg: 8, w: 20 },
                         { deg: 10, w: allUnder50 ? 0 : 10 },
-                        { deg: 0, w: 2 },
-                        { deg: -3, w: 10 }
-                    ];
-                    const totalW = pool.reduce((s, item) => s + item.w, 0);
-                    let r = Math.random() * totalW;
-                    let picked = 5;
-                    for (const item of pool) {
-                        if (r < item.w) {
-                            picked = item.deg;
-                            break;
-                        }
-                        r -= item.w;
-                    }
-                    degrees.push(picked);
-                } else if (gameState.turn < 4) {
-                    const base = [1, 3, 5];
-                    degrees.push(base[Math.floor(Math.random() * base.length)]);
+                        { deg: 0, w: 5 },
+                        { deg: -3, w: 5 }
+                    ]);
+                } else if (lv === 3) {
+                    deg = pickWeightedDegree([
+                        { deg: 3, w: 10 },
+                        { deg: 5, w: 40 },
+                        { deg: 8, w: 25 },
+                        { deg: 10, w: allUnder50 ? 0 : 15 },
+                        { deg: 15, w: 5 },
+                        { deg: -3, w: 5 }
+                    ]);
                 } else {
-                    const p8 = 5;
-                    const p10 = allUnder50 ? 0 : 5;
-                    const p0 = 5;
-                    const pm3 = 10;
-                    const fixedSum = p8 + p10 + p0 + pm3;
-                    const eachNormal = (100 - fixedSum) / 3;
+                    deg = pickWeightedDegree([
+                        { deg: 5, w: 15 },
+                        { deg: 8, w: 30 },
+                        { deg: 10, w: allUnder50 ? 0 : 25 },
+                        { deg: 15, w: 15 },
+                        { deg: 20, w: 10 },
+                        { deg: -3, w: 5 }
+                    ]);
+                }
 
-                    const r = Math.random() * 100;
-                    if (r < p8) degrees.push(8);
-                    else if (r < p8 + p10) degrees.push(10);
-                    else if (r < p8 + p10 + p0) degrees.push(0);
-                    else if (r < p8 + p10 + p0 + pm3) degrees.push(-3);
-                    else {
-                        const rem = r - fixedSum;
-                        if (rem < eachNormal) degrees.push(1);
-                        else if (rem < eachNormal * 2) degrees.push(3);
-                        else degrees.push(5);
-                    }
+                drinksList.push({
+                    id: i,
+                    baseDegree: deg,
+                    currentDegree: deg,
+                    isDegreeX: false,
+                    revealedTo: new Set(),
+                    chosenBy: null,
+                    smashed: false,
+                    coinModified: false,
+                    snakeCount: 0
+                });
+            }
+
+            // 【悪魔の誘い / 死神の迎え】1本確定配置
+            if (ruleId === 'devil' && drinksList.length > 0) {
+                const targetIdx = Math.floor(Math.random() * drinksList.length);
+                if (lv === 1) {
+                    drinksList[targetIdx].baseDegree = 10;
+                    drinksList[targetIdx].currentDegree = 10;
+                } else if (lv === 2) {
+                    drinksList[targetIdx].baseDegree = 20;
+                    drinksList[targetIdx].currentDegree = 20;
+                } else if (lv === 3) {
+                    drinksList[targetIdx].baseDegree = 30;
+                    drinksList[targetIdx].currentDegree = 30;
+                } else {
+                    drinksList[targetIdx].baseDegree = 80;
+                    drinksList[targetIdx].currentDegree = 80;
+                    drinksList[targetIdx].isDegreeX = true;
                 }
             }
 
-            if (ruleId === 'devil' && degrees.length > 0) {
-                const targetIdx = Math.floor(Math.random() * degrees.length);
-                degrees[targetIdx] = 10;
-            }
-
+            // 【最高の晩餐】-3以外の度数を2倍化
             if (ruleId === 'feast') {
-                for (let i = 0; i < degrees.length; i++) {
-                    if (degrees[i] !== -3) {
-                        degrees[i] = degrees[i] * 2;
+                drinksList.forEach(d => {
+                    if (!d.isDegreeX && d.currentDegree !== -3) {
+                        d.baseDegree *= 2;
+                        d.currentDegree *= 2;
                     }
-                }
+                });
             }
 
-            gameState.drinks = degrees.map((deg, idx) => ({
-                id: idx,
-                baseDegree: deg,
-                currentDegree: deg,
-                revealedTo: new Set(),
-                chosenBy: null,
-                smashed: false,
-                coinModified: false,
-                snakeCount: 0
-            }));
+            gameState.drinks = drinksList;
         }
 
-        function getDegreeBadgeColor(deg) {
+        function getDegreeBadgeColor(deg, isDegreeX = false) {
+            if (isDegreeX) return 'text-sky-200 border-sky-300/80 bg-sky-950/75 shadow-sky-400/30';
             if (deg < 0) return 'text-emerald-300 border-emerald-400/50 bg-emerald-950/50';
             if (deg === 0) return 'text-slate-300 border-slate-400/50 bg-slate-900/60';
             if (deg <= 3) return 'text-sky-300 border-sky-400/50 bg-sky-950/50';
             if (deg <= 6) return 'text-amber-300 border-amber-400/50 bg-amber-950/50';
             if (deg < 10) return 'text-orange-300 border-orange-400/55 bg-orange-950/55';
-            return 'text-rose-300 border-rose-500/65 bg-rose-950/65';
+            if (deg === 10) return 'text-rose-300 border-rose-500/65 bg-rose-950/65';
+            if (deg === 15) return 'text-purple-300 border-purple-400/65 bg-purple-950/65';
+            if (deg === 20) return 'text-pink-300 border-pink-400/65 bg-pink-950/65';
+            if (deg === 30) return 'text-yellow-200 border-yellow-400/65 bg-yellow-950/65';
+            return 'text-rose-200 border-rose-300/70 bg-rose-900/65';
         }
 
         function renderPhase3Stage() {
             const host = gameState.players[gameState.turnOrder[0]];
             const rerollIdx = gameState.drinkRerollCount;
             const canReroll = !host.isCpu && rerollIdx < 5;
-            const mult = (gameState.activeRule && gameState.activeRule.id === 'double') ? 2 : 1;
+            const mult = getCoinMultiplier();
             const baseCost = canReroll ? DRINK_REROLL_COSTS[rerollIdx] : 0;
             const actualCost = baseCost * mult;
             const affordable = host.coins >= actualCost;
@@ -1450,13 +1977,13 @@
             document.getElementById('stage-subtitle').textContent = `生存人数+1本（計${gameState.drinks.length}本）用意されました。確認後シャッフルしてグラスに注ぎます。`;
 
             const bottlesHtml = gameState.drinks.map((d, idx) => {
-                const colorClass = getDegreeBadgeColor(d.currentDegree);
-                const sign = d.currentDegree > 0 ? `+${d.currentDegree}` : `${d.currentDegree}`;
+                const colorClass = getDegreeBadgeColor(d.currentDegree, d.isDegreeX);
+                const label = d.isDegreeX ? '度数 X' : `度数 ${d.currentDegree > 0 ? '+' + d.currentDegree : d.currentDegree}`;
                 return `
                     <div class="animate-float-in drink-card flex flex-col items-center justify-between p-3.5 sm:p-4 rounded-2xl border ${colorClass} w-26 sm:w-32 shadow-lg" style="animation-delay: ${idx * 65}ms">
                         <span class="text-[10px] font-bold tracking-widest opacity-80">BOTTLE ${idx + 1}</span>
-                        <div class="my-1.5">${getBottleSvg(d.currentDegree)}</div>
-                        <div class="text-sm sm:text-base font-black">度数 ${sign}</div>
+                        <div class="my-1.5">${getBottleSvg(d)}</div>
+                        <div class="text-sm sm:text-base font-black">${label}</div>
                     </div>
                 `;
             }).join('');
@@ -1487,7 +2014,7 @@
 
         function rerollDrinks() {
             const host = gameState.players[gameState.turnOrder[0]];
-            const mult = (gameState.activeRule && gameState.activeRule.id === 'double') ? 2 : 1;
+            const mult = getCoinMultiplier();
             const cost = DRINK_REROLL_COSTS[gameState.drinkRerollCount] * mult;
 
             if (host.coins < cost) {
@@ -1635,6 +2162,7 @@
             }
 
             actor.hand.forEach(card => {
+                const info = getCardDisplayInfo(card);
                 const isSelected = card.uid === gameState.selectedCardUid;
                 const isBannedByFeast = gameState.activeRule && gameState.activeRule.id === 'feast' && ['gavel', 'crimsonabyss'].includes(card.id);
                 const specialTheme = card.id === 'crimsonabyss' ? 'special-crimson' : (card.id === 'madlove' ? 'special-madlove' : '');
@@ -1644,14 +2172,14 @@
                 el.className = `card-item ${specialTheme} shrink-0 w-36 sm:w-40 p-3.5 rounded-2xl text-left flex flex-col justify-between h-40 ${isSelected ? 'selected' : ''} ${isBannedByFeast ? 'opacity-45 border-rose-500/40' : ''}`;
                 el.innerHTML = `
                     <div class="flex items-center justify-between">
-                        <span class="text-2xl">${card.icon}</span>
+                        <span class="text-2xl">${info.icon}</span>
                         ${isBannedByFeast
                             ? '<span class="text-[10px] px-2 py-0.5 rounded-full bg-rose-500/30 text-rose-200 font-bold">使用禁止</span>'
                             : (isSelected ? '<span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 font-black">もう一度で使用</span>' : '')}
                     </div>
                     <div>
-                        <div class="font-black text-xs sm:text-sm text-amber-200 leading-tight mb-1">${card.name}</div>
-                        <div class="text-[10px] text-slate-300/80 line-clamp-2 leading-snug">${getCardDescription(card)}</div>
+                        <div class="font-black text-xs sm:text-sm text-amber-200 leading-tight mb-1">${info.name}</div>
+                        <div class="text-[10px] text-slate-300/80 line-clamp-2 leading-snug">${info.desc}</div>
                     </div>
                 `;
                 el.onclick = () => onHandCardTap(actor, card);
@@ -1662,11 +2190,12 @@
         function onHandCardTap(actor, card) {
             playSound('click');
             const previewEl = document.getElementById('selected-card-preview');
+            const info = getCardDisplayInfo(card);
 
             if (gameState.selectedCardUid !== card.uid) {
                 gameState.selectedCardUid = card.uid;
                 gameState.pendingCardTargetType = null;
-                previewEl.innerHTML = `<span class="font-black text-amber-300">${card.name}</span>：${getCardDescription(card)}`;
+                previewEl.innerHTML = `<span class="font-black text-amber-300">${info.name}</span>：${info.desc}`;
                 renderPhase4UI(actor);
             } else {
                 useCard(actor, card);
@@ -1680,6 +2209,9 @@
         }
 
         function useCard(actor, card) {
+            const lv = getCurrentLevel();
+            const info = getCardDisplayInfo(card, lv);
+
             if (gameState.activeRule && gameState.activeRule.id === 'feast') {
                 if (['gavel', 'crimsonabyss'].includes(card.id)) {
                     showToast('【最高の晩餐】の効果により、このターン【ガベル】【紅の先の深淵】は使用できません！', 'error');
@@ -1689,7 +2221,7 @@
 
             let taxCost = 0;
             if (gameState.activeRule && gameState.activeRule.id === 'tax') {
-                const mult = gameState.activeRule.id === 'double' ? 2 : 1;
+                const mult = getCoinMultiplier();
                 taxCost = 30 * mult;
                 if (actor.coins < taxCost) {
                     showToast(`【年貢の納め時】コインが足りずカードを使用できません！(必要: ${taxCost})`, 'error');
@@ -1732,22 +2264,35 @@
                 gameState.twoHandUsedThisTurn = true;
                 actor.turnTwoHand = true;
                 actor.drinksToPick = 2;
-                const hit = Math.random() < 0.5;
-                actor.turnTwoHandCap4 = hit;
+
+                let fixedVal = null;
+                if (lv <= 2) {
+                    if (Math.random() < 0.50) fixedVal = 4;
+                } else {
+                    const r = Math.random();
+                    if (r < 0.25) fixedVal = 5;
+                    else if (r < 0.50) fixedVal = 10;
+                }
+                actor.turnTwoHandFixedVal = fixedVal;
+
                 addLog(`${actor.name} が【トゥーハンド】を使用！グラスを2つ選択します。`);
-                showToast(hit ? '【トゥーハンド】発動！50%ヒットで酔い度上昇が4に固定されます！' : '【トゥーハンド】発動！グラスを2つ選択してください。', 'warning');
+                showToast(fixedVal !== null
+                    ? `【トゥーハンド】発動！確率ヒットで酔い度上昇が ${fixedVal} に固定されます！`
+                    : '【トゥーハンド】発動！グラスを2つ選択してください。', 'warning');
                 renderPlayersStatus();
                 startPhase5ForHuman(actor);
                 return;
             }
 
             if (card.id === 'icepick') {
+                const drunkDec = lv <= 2 ? 10 : (lv === 3 ? 20 : 30);
+                const limitDec = lv <= 2 ? 5 : (lv === 3 ? 10 : 15);
                 const prevDrunk = actor.drunk;
-                actor.drunk = Math.max(0, actor.drunk - 10);
-                actor.maxLimit = Math.max(0, actor.maxLimit - 5);
+                actor.drunk = Math.max(0, actor.drunk - drunkDec);
+                actor.maxLimit = Math.max(0, actor.maxLimit - limitDec);
                 gameState.selectedCardUid = null;
-                addLog(`${actor.name} が【アイスピック】を使用！酔い度 ${prevDrunk}→${actor.drunk} (-10)、上限値-5（新上限: ${actor.maxLimit}）。`);
-                showToast(`【アイスピック】酔い度 ${prevDrunk}→${actor.drunk} / 上限値-5 (上限: ${actor.maxLimit})`, 'success');
+                addLog(`${actor.name} が${info.name}を使用！酔い度 ${prevDrunk}→${actor.drunk} (-${drunkDec})、上限値-${limitDec}（新上限: ${actor.maxLimit}）。`);
+                showToast(`${info.name} 酔い度 ${prevDrunk}→${actor.drunk} / 上限値-${limitDec} (上限: ${actor.maxLimit})`, 'success');
                 renderPlayersStatus();
                 renderPhase4UI(actor);
                 return;
@@ -1759,17 +2304,47 @@
                 for (let i = 0; i < count; i++) {
                     actor.hand.push(drawRandomCard());
                 }
-                let msg = `${actor.name} が【トランプのjoker】を使用！手札が全て変化した！`;
-                if (Math.random() < 0.30) {
-                    const lighterDef = CARD_TYPES.find(c => c.id === 'lighter');
-                    actor.hand.push({ ...lighterDef, uid: cardUidCounter++ });
-                    msg += ' さらに30%を引き当て【ライター】を1枚獲得！';
-                    showToast('【joker】手札変化 ＋ 30%成功で【ライター】獲得！', 'success');
+                let msg = `${actor.name} が${info.name}を使用！手札が全て変化した！`;
+                if (lv === 1) {
+                    if (Math.random() < 0.30) {
+                        const lighterBase = BASE_CARD_DEFS.find(c => c.id === 'lighter');
+                        const lighterInfo = getCardDisplayInfo('lighter');
+                        actor.hand.push({ ...lighterBase, ...lighterInfo, uid: cardUidCounter++ });
+                        msg += ' さらに30%を引き当て【ライター】を1枚獲得！';
+                        showToast('【joker】手札変化 ＋ 30%成功で【ライター】獲得！', 'success');
+                    } else {
+                        showToast('【joker】手札がすべてランダムに変化しました！', 'info');
+                    }
+                } else if (lv <= 3) {
+                    const bonus = drawRandomCard();
+                    actor.hand.push(bonus);
+                    msg += ` さらに100%効果で ${bonus.name} を1枚獲得！`;
+                    showToast(`${info.name} 手札変化 ＋ ${bonus.name} を1枚獲得！`, 'success');
                 } else {
-                    showToast('【joker】手札がすべてランダムに変化しました！', 'info');
+                    const b1 = drawRandomCard();
+                    const b2 = drawRandomCard();
+                    actor.hand.push(b1, b2);
+                    msg += ` さらに100%効果で ${b1.name} と ${b2.name} を獲得！`;
+                    showToast(`${info.name} 手札変化 ＋ カード2枚獲得！`, 'success');
                 }
                 addLog(msg);
                 gameState.selectedCardUid = null;
+                renderPlayersStatus();
+                renderPhase4UI(actor);
+                return;
+            }
+
+            if (card.id === 'letter') {
+                const gainCount = lv <= 3 ? 2 : 3;
+                const gainedNames = [];
+                for (let i = 0; i < gainCount; i++) {
+                    const c = drawRandomCard('letter');
+                    actor.hand.push(c);
+                    gainedNames.push(c.name);
+                }
+                gameState.selectedCardUid = null;
+                addLog(`${actor.name} が【伝書鳩の手紙】を使用！${gainedNames.join('、')} を獲得した！`);
+                showToast(`🕊️【伝書鳩の手紙】${gainedNames.join('、')} を獲得！`, 'success');
                 renderPlayersStatus();
                 renderPhase4UI(actor);
                 return;
@@ -1812,9 +2387,12 @@
             const card = actor.hand.find(c => c.uid === gameState.selectedCardUid);
             if (!card || !cardType) return;
 
+            const lv = getCurrentLevel();
+            const info = getCardDisplayInfo(card, lv);
+
             let taxCost = 0;
             if (gameState.activeRule && gameState.activeRule.id === 'tax') {
-                const mult = gameState.activeRule.id === 'double' ? 2 : 1;
+                const mult = getCoinMultiplier();
                 taxCost = 30 * mult;
                 if (actor.coins < taxCost) {
                     showToast(`コインが足りません！(必要: ${taxCost})`, 'error');
@@ -1830,20 +2408,22 @@
                 consumeCardFromHand(actor, card.uid);
                 playSound('card');
                 glass.revealedTo.add(actor.index);
-                let msg = `${actor.name} が【ライター】でグラス${glass.id + 1}の度数（${glass.currentDegree}）を確認！`;
+                const degLabel = glass.isDegreeX ? 'X' : `${glass.currentDegree}`;
+                let msg = `${actor.name} が【ライター】でグラス${glass.id + 1}の度数（${degLabel}）を確認！`;
 
                 if (Math.random() < 0.5) {
                     const others = gameState.drinks.filter(d => d.id !== glass.id && !d.smashed);
                     if (others.length > 0) {
                         const bonusGlass = others[Math.floor(Math.random() * others.length)];
                         bonusGlass.revealedTo.add(actor.index);
-                        msg += ` さらに50%を引き当てグラス${bonusGlass.id + 1}の度数（${bonusGlass.currentDegree}）も確認！`;
-                        showToast(`【ライター】グラス${glass.id + 1}(度数${glass.currentDegree}) ＋ 追加でグラス${bonusGlass.id + 1}(度数${bonusGlass.currentDegree})を確認！`, 'success');
+                        const bonusLabel = bonusGlass.isDegreeX ? 'X' : `${bonusGlass.currentDegree}`;
+                        msg += ` さらに50%を引き当てグラス${bonusGlass.id + 1}の度数（${bonusLabel}）も確認！`;
+                        showToast(`【ライター】グラス${glass.id + 1}(度数${degLabel}) ＋ 追加でグラス${bonusGlass.id + 1}(度数${bonusLabel})を確認！`, 'success');
                     } else {
-                        showToast(`【ライター】グラス${glass.id + 1}の度数は「${glass.currentDegree}」です！`, 'success');
+                        showToast(`【ライター】グラス${glass.id + 1}の度数は「${degLabel}」です！`, 'success');
                     }
                 } else {
-                    showToast(`【ライター】グラス${glass.id + 1}の度数は「${glass.currentDegree}」です！`, 'info');
+                    showToast(`【ライター】グラス${glass.id + 1}の度数は「${degLabel}」です！`, 'info');
                 }
                 addLog(msg);
                 renderPlayersStatus();
@@ -1857,12 +2437,19 @@
                     consumeCardFromHand(actor, card.uid);
                 }
                 playSound('card');
-                const mult = gameState.turn >= 10 ? 3 : 2;
+                if (glass.isDegreeX) {
+                    addLog(`${actor.name} が${info.name}をグラス${glass.id + 1}に使用したが、度数Xのため効果が打ち消された！`);
+                    showToast('度数Xには【ライター】【ガベル】以外の効果が効きません！', 'error');
+                    renderPlayersStatus();
+                    renderPhase4UI(actor);
+                    return;
+                }
+                const mult = lv === 1 ? 2 : (lv === 2 ? 3 : (lv === 3 ? 4 : 5));
                 glass.currentDegree *= mult;
                 glass.snakeCount++;
-                const msg = `${actor.name} が【蛇の牙】でグラス${glass.id + 1}の度数を${mult}倍にした！${kept ? '（30%でカードは消費されなかった！）' : ''}`;
+                const msg = `${actor.name} が${info.name}でグラス${glass.id + 1}の度数を${mult}倍にした！${kept ? '（30%でカードは消費されなかった！）' : ''}`;
                 addLog(msg);
-                showToast(`【蛇の牙】グラス${glass.id + 1}の酔い度を${mult}倍化！${kept ? 'カードは手札に残りました！' : ''}`, 'warning');
+                showToast(`${info.name} グラス${glass.id + 1}の酔い度を${mult}倍化！${kept ? 'カードは手札に残りました！' : ''}`, 'warning');
                 renderPlayersStatus();
                 renderPhase4UI(actor);
                 return;
@@ -1871,11 +2458,20 @@
             if (cardType === 'goldcoin') {
                 consumeCardFromHand(actor, card.uid);
                 playSound('coin');
+                if (glass.isDegreeX) {
+                    addLog(`${actor.name} が${info.name}をグラス${glass.id + 1}に使用したが、度数Xのため度数変更されなかった！`);
+                    showToast('度数Xには【ライター】【ガベル】以外の効果が効きません！', 'error');
+                    renderPlayersStatus();
+                    renderPhase4UI(actor);
+                    return;
+                }
+                const highVal = lv === 1 ? 10 : (lv === 2 ? 15 : (lv === 3 ? 30 : 50));
+                const lowVal = lv <= 2 ? -3 : (lv === 3 ? -5 : -8);
                 const isHeads = Math.random() < 0.5;
-                glass.currentDegree = isHeads ? 10 : -3;
+                glass.currentDegree = isHeads ? highVal : lowVal;
                 glass.coinModified = true;
-                addLog(`${actor.name} が【純金のコイン】を使用！コイントスは「${isHeads ? '表(度数10)' : '裏(度数-3)'}」！`);
-                showToast(`【純金のコイン】コイントス結果：${isHeads ? '表！度数が10に変化！' : '裏！度数が-3に変化！'}`, isHeads ? 'error' : 'success');
+                addLog(`${actor.name} が${info.name}を使用！コイントスは「${isHeads ? `表(度数${highVal})` : `裏(度数${lowVal})`}」！`);
+                showToast(`${info.name} コイントス結果：${isHeads ? `表！度数が${highVal}に変化！` : `裏！度数が${lowVal}に変化！`}`, isHeads ? 'error' : 'success');
                 renderPlayersStatus();
                 renderPhase4UI(actor);
                 return;
@@ -1953,7 +2549,7 @@
                 }
 
                 const degreeDisplay = isKnown
-                    ? `<span class="px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 font-black text-xs shadow">度数 ${g.currentDegree > 0 ? '+' + g.currentDegree : g.currentDegree}</span>`
+                    ? `<span class="px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 font-black text-xs shadow">度数 ${g.isDegreeX ? 'X' : (g.currentDegree > 0 ? '+' + g.currentDegree : g.currentDegree)}</span>`
                     : `<span class="text-base sm:text-lg font-black text-amber-200/80 tracking-widest">？</span>`;
 
                 return `
@@ -2008,7 +2604,6 @@
 
                 const newCard = drawRandomCard();
                 actor.hand.push(newCard);
-                showToast(`グラス選択完了！カード ${newCard.name} を獲得！`, 'success');
                 renderPlayersStatus();
 
                 gameState.currentActorPos++;
@@ -2031,27 +2626,43 @@
             document.getElementById('stage-actions').innerHTML = '';
 
             setTimeout(() => {
+                const lv = getCurrentLevel();
                 const isGamble = gameState.activeRule && gameState.activeRule.id === 'gamble';
                 if (gameState.initialPlayerCount >= 3 && !isGamble) {
                     const unsmashedGlasses = gameState.drinks.filter(d => !d.smashed);
 
                     if (Math.random() < 0.10) {
+                        const drunkDec = lv <= 2 ? 10 : (lv === 3 ? 20 : 30);
+                        const limitDec = lv <= 2 ? 5 : (lv === 3 ? 10 : 15);
                         const prevCpuDrunk = cpu.drunk;
-                        cpu.drunk = Math.max(0, cpu.drunk - 10);
-                        cpu.maxLimit = Math.max(0, cpu.maxLimit - 5);
-                        addLog(`${cpu.name}(CPU) が【アイスピック】を使用！酔い度 ${prevCpuDrunk}→${cpu.drunk}、上限値-5。`);
+                        cpu.drunk = Math.max(0, cpu.drunk - drunkDec);
+                        cpu.maxLimit = Math.max(0, cpu.maxLimit - limitDec);
+                        const knifeName = lv >= 4 ? '【本物のナイフ】' : '【アイスピック】';
+                        addLog(`${cpu.name}(CPU) が${knifeName}を使用！酔い度 ${prevCpuDrunk}→${cpu.drunk}、上限値-${limitDec}。`);
                     }
                     if (Math.random() < 0.10 && unsmashedGlasses.length > 0) {
                         const target = unsmashedGlasses[Math.floor(Math.random() * unsmashedGlasses.length)];
-                        const mult = gameState.turn >= 10 ? 3 : 2;
-                        target.currentDegree *= mult;
-                        addLog(`${cpu.name}(CPU) が【蛇の牙】でグラス${target.id + 1}の度数を${mult}倍にした！`);
+                        const mult = lv === 1 ? 2 : (lv === 2 ? 3 : (lv === 3 ? 4 : 5));
+                        const blessName = lv >= 4 ? '【女神の祝福】' : '【蛇の牙】';
+                        if (!target.isDegreeX) {
+                            target.currentDegree *= mult;
+                            addLog(`${cpu.name}(CPU) が${blessName}でグラス${target.id + 1}の度数を${mult}倍にした！`);
+                        } else {
+                            addLog(`${cpu.name}(CPU) が${blessName}をグラス${target.id + 1}に使用したが度数Xには効かなかった！`);
+                        }
                     }
                     if (Math.random() < 0.20 && unsmashedGlasses.length > 0) {
                         const target = unsmashedGlasses[Math.floor(Math.random() * unsmashedGlasses.length)];
+                        const highVal = lv === 1 ? 10 : (lv === 2 ? 15 : (lv === 3 ? 30 : 50));
+                        const lowVal = lv <= 2 ? -3 : (lv === 3 ? -5 : -8);
                         const isHeads = Math.random() < 0.5;
-                        target.currentDegree = isHeads ? 10 : -3;
-                        addLog(`${cpu.name}(CPU) が【純金のコイン】でグラス${target.id + 1}を変化させた！`);
+                        const coinName = lv >= 4 ? '【神々の遊び】' : '【純金のコイン】';
+                        if (!target.isDegreeX) {
+                            target.currentDegree = isHeads ? highVal : lowVal;
+                            addLog(`${cpu.name}(CPU) が${coinName}でグラス${target.id + 1}を変化させた！`);
+                        } else {
+                            addLog(`${cpu.name}(CPU) が${coinName}をグラス${target.id + 1}に使用したが度数Xには効かなかった！`);
+                        }
                     }
                     if (Math.random() < 0.10) {
                         cpu.turnWhiteRose = true;
@@ -2076,12 +2687,19 @@
         // ==========================================
         // 11. フェーズ⑦・⑧：全員選択完了後のコイン獲得＆乾杯・酔い度判定
         // ==========================================
-        function getCoinRewardForDegree(deg) {
+        function getCoinRewardForGlass(glass) {
+            if (glass.isDegreeX) return 150;
+            const deg = glass.currentDegree;
             if (deg <= 0) return 10;
             if (deg <= 2) return 20;
             if (deg <= 4) return 40;
             if (deg <= 8) return 50;
-            return 100;
+            if (deg === 10) return 100;
+            if (deg === 15) return 50;
+            if (deg === 20) return 60;
+            if (deg === 30) return 60;
+            if (deg >= 50) return 50;
+            return 50;
         }
 
         function resolvePhase7() {
@@ -2089,11 +2707,12 @@
             updateHeaderStatus(`TURN ${gameState.turn}`, '⑦ 乾杯・判定');
             document.getElementById('hand-panel').classList.add('hidden');
 
+            const lv = getCurrentLevel();
             const alivePlayers = gameState.turnOrder.map(idx => gameState.players[idx]);
             const hostIdx = gameState.turnOrder[0];
-            const isDoubleRule = gameState.activeRule && gameState.activeRule.id === 'double';
             const isOverkillRule = gameState.activeRule && gameState.activeRule.id === 'overkill';
-            const coinMult = isDoubleRule ? 2 : 1;
+            const isFateRule = gameState.activeRule && gameState.activeRule.id === 'gamble' && lv >= 4;
+            const coinMult = getCoinMultiplier();
 
             // 1. 全員選択完了時：飲んだお酒の度数に応じた追加コイン獲得
             const coinGains = {};
@@ -2101,7 +2720,7 @@
                 const pickedGlasses = gameState.drinks.filter(d => d.chosenBy === p.index && !d.smashed);
                 let gain = 0;
                 pickedGlasses.forEach(g => {
-                    gain += getCoinRewardForDegree(g.currentDegree) * coinMult;
+                    gain += getCoinRewardForGlass(g) * coinMult;
                 });
                 p.coins += gain;
                 coinGains[p.index] = gain;
@@ -2121,50 +2740,68 @@
                 }
             }
 
-            // 3. 今ターンの酔い度上昇値（deltas）を計算
-            const rawDeltas = {};
+            // 3. 今ターンの酔い度上昇値（通常グラス分と度数X分を分離して計算）
+            const rawNormalDeltas = {};
+            const degreeXDeltas = {};
+
             alivePlayers.forEach(p => {
                 const pickedGlasses = gameState.drinks.filter(d => d.chosenBy === p.index && !d.smashed);
-                let sumDeg = pickedGlasses.reduce((acc, g) => acc + g.currentDegree, 0);
+                const xGlasses = pickedGlasses.filter(g => g.isDegreeX);
+                const normalGlasses = pickedGlasses.filter(g => !g.isDegreeX);
 
-                if (p.turnTwoHand && p.turnTwoHandCap4) {
-                    sumDeg = 4;
+                // 度数X：選択したプレイヤーの上限値の半分(切り上げ)か80の大きい方（他の効果を受けない）
+                let xTotal = 0;
+                xGlasses.forEach(g => {
+                    const val = Math.max(Math.ceil(p.maxLimit / 2), 80);
+                    g.resolvedDegreeX = val;
+                    xTotal += val;
+                });
+                degreeXDeltas[p.index] = xTotal;
+
+                let sumDeg = normalGlasses.reduce((acc, g) => acc + g.currentDegree, 0);
+
+                if (p.turnTwoHand && p.turnTwoHandFixedVal !== null) {
+                    sumDeg = p.turnTwoHandFixedVal;
                 }
                 if (p.turnWhiteRose) {
                     sumDeg = 0;
                 }
+                if (isFateRule && Math.random() < 0.50) {
+                    sumDeg = 0;
+                    addLog(`【運命の終着点】${p.name} は50%の運命を引き当て通常酔い度上昇が0になった！`);
+                }
                 if (p.index === hostIdx && gameState.hostDoubleEnabled) {
                     sumDeg *= 2;
                 }
-                rawDeltas[p.index] = sumDeg;
+                rawNormalDeltas[p.index] = sumDeg;
             });
 
-            // 4. 2人対戦専用【紅の先の深淵】の転嫁処理
-            const deltas = { ...rawDeltas };
+            // 4. 2人対戦専用【紅の先の深淵】の転嫁処理（度数Xは転嫁不可で本人が受ける）
+            const normalDeltas = { ...rawNormalDeltas };
             if (gameState.initialPlayerCount === 2 && alivePlayers.length === 2) {
                 const p1 = alivePlayers[0];
                 const p2 = alivePlayers[1];
                 if (p1.turnCrimsonAbyss && p2.turnCrimsonAbyss) {
-                    deltas[p1.index] = 5;
-                    deltas[p2.index] = 5;
+                    normalDeltas[p1.index] = 5;
+                    normalDeltas[p2.index] = 5;
                     addLog('💄【紅の先の深淵】双方使用のため、お互いに酔い度上昇が +5 になった！');
                 } else if (p1.turnCrimsonAbyss) {
-                    deltas[p2.index] = (rawDeltas[p2.index] || 0) + (rawDeltas[p1.index] || 0);
-                    deltas[p1.index] = 0;
+                    normalDeltas[p2.index] = (rawNormalDeltas[p2.index] || 0) + (rawNormalDeltas[p1.index] || 0);
+                    normalDeltas[p1.index] = 0;
                     addLog(`💄【紅の先の深淵】${p1.name} が自身の酔い度上昇を ${p2.name} へ転嫁した！`);
                 } else if (p2.turnCrimsonAbyss) {
-                    deltas[p1.index] = (rawDeltas[p1.index] || 0) + (rawDeltas[p2.index] || 0);
-                    deltas[p2.index] = 0;
+                    normalDeltas[p1.index] = (rawNormalDeltas[p1.index] || 0) + (rawNormalDeltas[p2.index] || 0);
+                    normalDeltas[p2.index] = 0;
                     addLog(`💄【紅の先の深淵】${p2.name} が自身の酔い度上昇を ${p1.name} へ転嫁した！`);
                 }
             }
 
-            // 5. 酔い度反映（0未満は0でストップ）＆ 退場判定
+            // 5. 酔い度反映（0未満は0でストップ）＆ 衝動判定 ＆ 退場判定
             const resultsSummary = [];
             let someoneEliminated = false;
 
             alivePlayers.forEach(p => {
-                const delta = deltas[p.index] || 0;
+                const delta = (normalDeltas[p.index] || 0) + (degreeXDeltas[p.index] || 0);
                 const prevDrunk = p.drunk;
                 const rawNextDrunk = p.drunk + delta;
                 const clampedAtZero = rawNextDrunk < 0;
@@ -2173,22 +2810,49 @@
                 let statusNote = '';
                 let eliminated = false;
 
-                if (isOverkillRule) {
-                    if (p.drunk >= p.maxLimit + 5) {
-                        eliminated = true;
-                        statusNote = '💀 オーバーキル達成・退場！';
-                    } else if (p.drunk > p.maxLimit) {
-                        p.drunk = Math.max(0, p.maxLimit - 6);
-                        statusNote = `🛡️ 終杯宣言耐え！(上限-6の ${p.drunk} に帰還)`;
-                    } else {
-                        statusNote = clampedAtZero ? '生存 (0ストップ)' : '生存';
+                // 衝動状態の進行チェック
+                if (p.impulse) {
+                    if (delta > 0) {
+                        p.impulse.gainedDrunk += delta;
                     }
-                } else {
-                    if (p.drunk > p.maxLimit) {
-                        eliminated = true;
-                        statusNote = '💀 上限突破・退場！';
+                    if (p.impulse.gainedDrunk >= 60) {
+                        p.impulse = null;
+                        p.drunk = Math.ceil((p.maxLimit * 2) / 5);
+                        statusNote = `❤️‍🔥 衝動達成！(上限の2/5の ${p.drunk} に解除)`;
+                        addLog(`❤️‍🔥【衝動】達成！${p.name} は酔い度上昇60以上に到達し衝動・無敵解除、酔い度 ${p.drunk} に！`);
                     } else {
-                        statusNote = clampedAtZero ? '生存 (0ストップ)' : '生存';
+                        p.impulse.remainingTurns--;
+                        if (p.impulse.remainingTurns <= 0) {
+                            p.impulse = null;
+                            eliminated = true;
+                            statusNote = '💔 衝動失敗（60未満・即退場）！';
+                        } else {
+                            statusNote = `❤️‍🔥 衝動無敵中(累計+${p.impulse.gainedDrunk}/60・残${p.impulse.remainingTurns}T)`;
+                        }
+                    }
+                }
+
+                // 通常退場／終杯宣言判定（衝動無敵中でなく、まだ退場が決まっていない場合）
+                if (!eliminated && !p.impulse) {
+                    if (isOverkillRule) {
+                        const okPlus = lv <= 2 ? 5 : 10;
+                        const okBack = lv <= 2 ? 6 : 15;
+                        if (p.drunk >= p.maxLimit + okPlus) {
+                            eliminated = true;
+                            statusNote = '💀 オーバーキル達成・退場！';
+                        } else if (p.drunk > p.maxLimit) {
+                            p.drunk = Math.max(0, p.maxLimit - okBack);
+                            statusNote = `🛡️ 終杯宣言耐え！(上限-${okBack}の ${p.drunk} に帰還)`;
+                        } else if (!statusNote) {
+                            statusNote = clampedAtZero ? '生存 (0ストップ)' : '生存';
+                        }
+                    } else {
+                        if (p.drunk > p.maxLimit) {
+                            eliminated = true;
+                            statusNote = '💀 上限突破・退場！';
+                        } else if (!statusNote) {
+                            statusNote = clampedAtZero ? '生存 (0ストップ)' : '生存';
+                        }
                     }
                 }
 
@@ -2196,7 +2860,7 @@
                     p.alive = false;
                     someoneEliminated = true;
                     gameState.eliminatedHistory.push({ turn: gameState.turn, player: p });
-                    addLog(`💥 ${p.name} が酔い度 ${p.drunk}/${p.maxLimit} で退場！`);
+                    addLog(`💥 ${p.name} が退場！（${statusNote}）`);
                 } else {
                     addLog(`${p.name}：酔い度 ${prevDrunk} → ${p.drunk} (${delta >= 0 ? '+' + delta : delta}) / +${coinGains[p.index] || 0}コイン [${statusNote}]`);
                 }
@@ -2221,13 +2885,15 @@
 
             const glassesRevealHtml = gameState.drinks.map(g => {
                 const picker = g.chosenBy !== null ? gameState.players[g.chosenBy] : null;
-                const sign = g.currentDegree > 0 ? `+${g.currentDegree}` : `${g.currentDegree}`;
-                const colorClass = getDegreeBadgeColor(g.currentDegree);
+                const degLabel = g.isDegreeX
+                    ? (g.resolvedDegreeX ? `度数 X (${g.resolvedDegreeX})` : '度数 X')
+                    : `度数 ${g.currentDegree > 0 ? '+' + g.currentDegree : g.currentDegree}`;
+                const colorClass = getDegreeBadgeColor(g.currentDegree, g.isDegreeX);
                 return `
                     <div class="drink-card flex flex-col items-center justify-between p-3 rounded-2xl border ${g.smashed ? 'border-rose-800 opacity-50' : colorClass} w-26 sm:w-28">
                         <span class="text-[10px] font-bold opacity-80">GLASS ${g.id + 1}</span>
                         <div class="my-1">${getGlassSvg(g, true, true)}</div>
-                        <div class="text-sm font-black">${g.smashed ? '破壊' : `度数 ${sign}`}</div>
+                        <div class="text-xs sm:text-sm font-black">${g.smashed ? '破壊' : degLabel}</div>
                         <div class="text-[10px] font-bold mt-1 truncate max-w-full text-amber-200">${picker ? escapeHtml(picker.name) : '残り'}</div>
                     </div>
                 `;
@@ -2287,7 +2953,7 @@
 
             gameState.turn++;
             setupTurnOrder(false);
-            startPhase1();
+            beginTurnWithLevelCheck();
         }
 
         function showFinalResult(winner) {
@@ -2343,11 +3009,9 @@
         // ==========================================
         // 12. ステータスUI・モーダル・ユーティリティ
         // ==========================================
-        function updateHeaderStatus(turnText, phaseText) {
+        function updateHeaderStatus(turnText) {
             const tEl = document.getElementById('header-turn-text');
-            const pEl = document.getElementById('header-phase-text');
             if (tEl) tEl.textContent = turnText;
-            if (pEl) pEl.textContent = phaseText;
         }
 
         function renderPlayersStatus() {
@@ -2372,6 +3036,7 @@
                         <div class="flex items-center justify-between gap-1 mb-1.5">
                             <div class="flex items-center gap-1.5 truncate">
                                 <span class="font-black text-xs sm:text-sm text-white truncate">${escapeHtml(p.name)}</span>
+                                ${p.alive && p.impulse ? '<span title="衝動状態中" class="text-sm shrink-0">❤️‍🔥</span>' : ''}
                                 ${p.isCpu ? '<span class="text-[10px] px-1.5 py-0.2 rounded bg-indigo-500/30 text-indigo-200 font-bold">CPU</span>' : ''}
                                 ${isHost ? '<span class="text-[10px] px-1.5 py-0.2 rounded bg-amber-400 text-slate-950 font-black">HOST</span>' : ''}
                             </div>
