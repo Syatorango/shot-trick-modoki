@@ -410,7 +410,7 @@
             <div class="overflow-y-auto space-y-4 text-xs sm:text-sm text-slate-300 pr-1 leading-relaxed">
                 <div>
                     <h4 class="font-bold text-amber-200 mb-1">■ 基本ルール</h4>
-                    <p>全プレイヤーは初期コイン<strong>350</strong>を持ってスタート。毎ターン度数の隠されたお酒を1杯選び、全員が選んだ後に一斉に飲みます。蓄積した酔い度が<strong>上限値を超えると退場</strong>となり、最後の1人になるまで戦います。また、全員の選択完了時に飲んだお酒の度数に応じた追加コインを獲得します（酔い度は0より小さくなりません）。</p>
+                    <p>全プレイヤーは初期コイン<strong>350</strong>を持ってスタート。毎ターン度数の隠されたお酒を1杯選び、全員が選んだ後に一斉に飲みます。蓄積した酔い度が<strong>上限値を超えると退場</strong>となり、最後の1人になるまで戦います。また、全員の選択完了時に飲んだお酒の度数に応じた追加コインを獲得します（酔い度は0より小さくなりません）。また、カードやイベント等で上昇するお酒の度数は<strong>99が上限</strong>です（度数Xは除く）。</p>
                 </div>
                 <div>
                     <h4 class="font-bold text-amber-200 mb-1">■ ホストとゲスト</h4>
@@ -429,7 +429,7 @@
                 </div>
                 <div>
                     <h4 class="font-bold text-amber-200 mb-1">■ レベル進行（10ターンごと）</h4>
-                    <p><strong>1〜9T：Level・Ⅰ</strong> ／ <strong>10〜19T：Level・Ⅱ</strong>（手札上限8枚・効果強化） ／ <strong>20〜29T：Level・Ⅲ</strong>（新度数15/30・新カード【伝書鳩の手紙】・新イベント【衝動】【共に酔い潰れる日まで】追加） ／ <strong>30T〜：Level・X</strong>（手札上限12枚・毎ターン2枚配布・度数50/度数X解禁）</p>
+                    <p><strong>1〜9T：Level・Ⅰ</strong> ／ <strong>10〜19T：Level・Ⅱ</strong>（手札上限8枚・効果強化） ／ <strong>20〜29T：Level・Ⅲ</strong>（新度数15/30・新カード【伝書鳩の手紙】・新イベント【衝動】【共に酔い潰れる日まで】追加） ／ <strong>30T〜：Level・X</strong>（手札上限12枚・毎ターン2枚配布・度数50/度数X(+666)解禁）</p>
                 </div>
                 <div>
                     <h4 class="font-bold text-amber-200 mb-1">■ カード一覧</h4>
@@ -438,7 +438,7 @@
                         <li><span class="text-amber-300 font-bold">【純金のコイン / 神々の遊び】</span>：コイントスでグラス1つの度数を10/-3（Lv2: 15/-3、Lv3: 30/-5、LvX: 50/-8）に変化。（選択済みグラスにも使用可）</li>
                         <li><span class="text-amber-300 font-bold">【トゥーハンド】</span>：飲むグラスを2つにする。50%で酔い度上昇4（Lv3以降: 25%で5、25%で10）。使用すると強制的にグラス選択へ。</li>
                         <li><span class="text-amber-300 font-bold">【アイスピック / 本物のナイフ】</span>：自分の酔い度減少＆上限値減少（Lv1-2: -10/-5、Lv3: -20/-10、LvX: -30/-15）。</li>
-                        <li><span class="text-amber-300 font-bold">【蛇の牙 / 女神の祝福】</span>：グラス1つの度数を倍化（Lv1: 2倍、Lv2: 3倍、Lv3: 4倍、LvX: 5倍）。30%で消費されない。（選択済みグラスにも使用可）</li>
+                        <li><span class="text-amber-300 font-bold">【蛇の牙 / 女神の祝福】</span>：グラス1つの度数を倍化（Lv1: 2倍、Lv2: 3倍、Lv3: 4倍、LvX: 5倍／上限99）。30%で消費されない。（選択済みグラスにも使用可）</li>
                         <li><span class="text-amber-300 font-bold">【ガベル】</span>：グラス1つを叩き割り、飲まずに強制的に次の人の番へ。</li>
                         <li><span class="text-amber-300 font-bold">【トランプのjoker / 勝利への切り札】</span>：手札を全てランダム変化。追加でカード獲得（Lv1: 30%でライター、Lv2-3: 100%で1枚、LvX: 100%で2枚）。</li>
                         <li><span class="text-amber-300 font-bold">【純白の薔薇】</span>：このターンの酔い度上昇0。次のターン獲得カードが0枚になる。</li>
@@ -522,6 +522,13 @@
         // ==========================================
         // 2. ボトル＆グラス SVGアートワーク生成
         // ==========================================
+        const MAX_DRINK_DEGREE = 99;
+        const DEGREE_X_VALUE = 666;
+
+        function capDrinkDegree(deg) {
+            return Math.min(MAX_DRINK_DEGREE, deg);
+        }
+
         function getLiquidColorByDegree(deg, isDegreeX = false) {
             if (isDegreeX) return '#7dd3fc';      // 度数X：薄く輝く水色
             if (deg < 0) return '#10b981';        // 回復：エメラルドグリーン
@@ -649,7 +656,7 @@
                     ? 'このターン選択できるお酒のうちどれか1本が確定で度数20になる。'
                     : (lv === 3
                         ? 'このターン選択できるお酒のうちどれか1本が確定で度数30になる。'
-                        : 'このターン選択できるお酒のうちどれか1本が確定で度数Xになる。(度数X、とにかくヤバい、壊す以外を無効化する。)'));
+                        : 'このターン選択できるお酒のうちどれか1本が確定で度数Xになる。(度数X：酔い度+666固定／とにかくヤバい、壊す以外を無効化する。)'));
 
             const greedName = lv >= 4 ? '【終焉を告げる刻】' : '【強欲Time】';
             const greedDesc = lv <= 2
@@ -723,7 +730,7 @@
                 {
                     id: 'feast',
                     name: '【最高の晩餐】',
-                    desc: '-3以外の全ての度数が2倍になる。カード【ガベル】と【紅の先の深淵】をこのターン中使用禁止にする。'
+                    desc: '-3以外の全ての度数が2倍になる（上限99）。カード【ガベル】と【紅の先の深淵】をこのターン中使用禁止にする。'
                 }
             ];
 
@@ -799,25 +806,25 @@
                         return {
                             name: '【蛇の牙】',
                             icon: '🐍',
-                            desc: '選んだグラス１つの酔い度を2倍にする。30%でこのカードは消費されない。この効果はこのターン中続く。（選択済みグラスにも使用可）'
+                            desc: '選んだグラス１つの酔い度を2倍にする（上限99）。30%でこのカードは消費されない。この効果はこのターン中続く。（選択済みグラスにも使用可）'
                         };
                     } else if (lv === 2) {
                         return {
                             name: '【蛇の牙】',
                             icon: '🐍',
-                            desc: '選んだグラス１つの酔い度を3倍にする。30%でこのカードは消費されない。この効果はこのターン中続く。（選択済みグラスにも使用可）'
+                            desc: '選んだグラス１つの酔い度を3倍にする（上限99）。30%でこのカードは消費されない。この効果はこのターン中続く。（選択済みグラスにも使用可）'
                         };
                     } else if (lv === 3) {
                         return {
                             name: '【蛇の牙】',
                             icon: '🐍',
-                            desc: '選んだグラス１つの酔い度を4倍にする。30%でこのカードは消費されない。この効果はこのターン中続く。（選択済みグラスにも使用可）'
+                            desc: '選んだグラス１つの酔い度を4倍にする（上限99）。30%でこのカードは消費されない。この効果はこのターン中続く。（選択済みグラスにも使用可）'
                         };
                     } else {
                         return {
                             name: '【女神の祝福】',
                             icon: '🪽',
-                            desc: '選んだグラス１つの酔い度を5倍にする。30%でこのカードは消費されない。この効果はこのターン中続く。（選択済みグラスにも使用可）'
+                            desc: '選んだグラス１つの酔い度を5倍にする（上限99）。30%でこのカードは消費されない。この効果はこのターン中続く。（選択済みグラスにも使用可）'
                         };
                     }
                 case 'gavel':
@@ -1384,10 +1391,10 @@
                     <div class="font-bold text-amber-300">・お酒の度数とカードの出現確率変更</div>
                     <div class="font-bold text-amber-300">・一部カードとイベントの効果、名称変更</div>
                     <div class="pl-3 text-slate-300 text-xs space-y-1">
-                        <div>- 【蛇の牙】→🪽<strong>【女神の祝福】</strong>（5倍化）、【アイスピック】→🔪<strong>【本物のナイフ】</strong>（-30/-15）</div>
+                        <div>- 【蛇の牙】→🪽<strong>【女神の祝福】</strong>（5倍化・上限99）、【アイスピック】→🔪<strong>【本物のナイフ】</strong>（-30/-15）</div>
                         <div>- 【トランプのjoker】→🃏<strong>【勝利への切り札】</strong>（100%で2枚会得）、【純金のコイン】→🪙<strong>【神々の遊び】</strong>（50/-8）</div>
                         <div>- 【伝書鳩の手紙】が <strong>3枚会得</strong> に強化</div>
-                        <div>- 【悪魔の誘い】→<strong>【死神の迎え】</strong>（<strong>度数X</strong>：上限半分or80の大きい方／破壊以外無効／150コイン）</div>
+                        <div>- 【悪魔の誘い】→<strong>【死神の迎え】</strong>（<strong>度数X</strong>：酔い度+666固定／破壊以外無効／150コイン）</div>
                         <div>- 【強欲Time】→<strong>【終焉を告げる刻】</strong>（15以上）、【大博打】→<strong>【運命の終着点】</strong>（50%で上昇0）、【救済と厄災】→<strong>【彼女が微笑む先は】</strong>（30/-10）</div>
                     </div>
                     <div class="font-bold text-amber-300">・カードの所有上限を 8枚 → 12枚 に増加</div>
@@ -1930,18 +1937,18 @@
                     drinksList[targetIdx].baseDegree = 30;
                     drinksList[targetIdx].currentDegree = 30;
                 } else {
-                    drinksList[targetIdx].baseDegree = 80;
-                    drinksList[targetIdx].currentDegree = 80;
+                    drinksList[targetIdx].baseDegree = DEGREE_X_VALUE;
+                    drinksList[targetIdx].currentDegree = DEGREE_X_VALUE;
                     drinksList[targetIdx].isDegreeX = true;
                 }
             }
 
-            // 【最高の晩餐】-3以外の度数を2倍化
+            // 【最高の晩餐】-3以外の度数を2倍化（上限99、度数Xは対象外）
             if (ruleId === 'feast') {
                 drinksList.forEach(d => {
                     if (!d.isDegreeX && d.currentDegree !== -3) {
-                        d.baseDegree *= 2;
-                        d.currentDegree *= 2;
+                        d.baseDegree = capDrinkDegree(d.baseDegree * 2);
+                        d.currentDegree = capDrinkDegree(d.currentDegree * 2);
                     }
                 });
             }
@@ -2445,11 +2452,13 @@
                     return;
                 }
                 const mult = lv === 1 ? 2 : (lv === 2 ? 3 : (lv === 3 ? 4 : 5));
-                glass.currentDegree *= mult;
+                const prevDeg = glass.currentDegree;
+                glass.currentDegree = capDrinkDegree(prevDeg * mult);
                 glass.snakeCount++;
-                const msg = `${actor.name} が${info.name}でグラス${glass.id + 1}の度数を${mult}倍にした！${kept ? '（30%でカードは消費されなかった！）' : ''}`;
+                const cappedNote = (prevDeg * mult > MAX_DRINK_DEGREE) ? `（上限${MAX_DRINK_DEGREE}でストップ）` : '';
+                const msg = `${actor.name} が${info.name}でグラス${glass.id + 1}の度数を${mult}倍にした！${cappedNote}${kept ? '（30%でカードは消費されなかった！）' : ''}`;
                 addLog(msg);
-                showToast(`${info.name} グラス${glass.id + 1}の酔い度を${mult}倍化！${kept ? 'カードは手札に残りました！' : ''}`, 'warning');
+                showToast(`${info.name} グラス${glass.id + 1}の酔い度を${mult}倍化！${cappedNote}${kept ? 'カードは手札に残りました！' : ''}`, 'warning');
                 renderPlayersStatus();
                 renderPhase4UI(actor);
                 return;
@@ -2468,7 +2477,7 @@
                 const highVal = lv === 1 ? 10 : (lv === 2 ? 15 : (lv === 3 ? 30 : 50));
                 const lowVal = lv <= 2 ? -3 : (lv === 3 ? -5 : -8);
                 const isHeads = Math.random() < 0.5;
-                glass.currentDegree = isHeads ? highVal : lowVal;
+                glass.currentDegree = capDrinkDegree(isHeads ? highVal : lowVal);
                 glass.coinModified = true;
                 addLog(`${actor.name} が${info.name}を使用！コイントスは「${isHeads ? `表(度数${highVal})` : `裏(度数${lowVal})`}」！`);
                 showToast(`${info.name} コイントス結果：${isHeads ? `表！度数が${highVal}に変化！` : `裏！度数が${lowVal}に変化！`}`, isHeads ? 'error' : 'success');
@@ -2645,8 +2654,10 @@
                         const mult = lv === 1 ? 2 : (lv === 2 ? 3 : (lv === 3 ? 4 : 5));
                         const blessName = lv >= 4 ? '【女神の祝福】' : '【蛇の牙】';
                         if (!target.isDegreeX) {
-                            target.currentDegree *= mult;
-                            addLog(`${cpu.name}(CPU) が${blessName}でグラス${target.id + 1}の度数を${mult}倍にした！`);
+                            const prevDeg = target.currentDegree;
+                            target.currentDegree = capDrinkDegree(prevDeg * mult);
+                            const cappedNote = (prevDeg * mult > MAX_DRINK_DEGREE) ? `（上限${MAX_DRINK_DEGREE}でストップ）` : '';
+                            addLog(`${cpu.name}(CPU) が${blessName}でグラス${target.id + 1}の度数を${mult}倍にした！${cappedNote}`);
                         } else {
                             addLog(`${cpu.name}(CPU) が${blessName}をグラス${target.id + 1}に使用したが度数Xには効かなかった！`);
                         }
@@ -2658,7 +2669,7 @@
                         const isHeads = Math.random() < 0.5;
                         const coinName = lv >= 4 ? '【神々の遊び】' : '【純金のコイン】';
                         if (!target.isDegreeX) {
-                            target.currentDegree = isHeads ? highVal : lowVal;
+                            target.currentDegree = capDrinkDegree(isHeads ? highVal : lowVal);
                             addLog(`${cpu.name}(CPU) が${coinName}でグラス${target.id + 1}を変化させた！`);
                         } else {
                             addLog(`${cpu.name}(CPU) が${coinName}をグラス${target.id + 1}に使用したが度数Xには効かなかった！`);
@@ -2749,10 +2760,10 @@
                 const xGlasses = pickedGlasses.filter(g => g.isDegreeX);
                 const normalGlasses = pickedGlasses.filter(g => !g.isDegreeX);
 
-                // 度数X：選択したプレイヤーの上限値の半分(切り上げ)か80の大きい方（他の効果を受けない）
+                // 度数X：プレイヤーの酔い度・上限値に関係なく666上昇（他の効果を受けない）
                 let xTotal = 0;
                 xGlasses.forEach(g => {
-                    const val = Math.max(Math.ceil(p.maxLimit / 2), 80);
+                    const val = DEGREE_X_VALUE;
                     g.resolvedDegreeX = val;
                     xTotal += val;
                 });
